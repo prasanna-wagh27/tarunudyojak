@@ -1,0 +1,8 @@
+﻿"Item","Estimate","Your quotation","Difference"
+"10-litre agriculture drone","550000","","=C2-B2"
+"Extra battery sets","120000","","=C3-B3"
+"Remote pilot training and certificate","50000","","=C4-B4"
+"Generator and fast charger","60000","","=C5-B5"
+"Carrier for the two-wheeler, water cans","40000","","=C6-B6"
+"Insurance and registration","30000","","=C7-B7"
+"Total","=SUM(B2:B7)","=SUM(C2:C7)","=C8-B8"

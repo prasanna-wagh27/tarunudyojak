@@ -1,0 +1,7 @@
+﻿"Item","Estimate","Your quotation","Difference"
+"Racks and room insulation","45000","","=C2-B2"
+"Sprayer, humidifier, thermometer","18000","","=C3-B3"
+"Drum for treating straw","12000","","=C4-B4"
+"Spawn, straw and bags, two batches","20000","","=C5-B5"
+"Training and packing material","15000","","=C6-B6"
+"Total","=SUM(B2:B6)","=SUM(C2:C6)","=C7-B7"

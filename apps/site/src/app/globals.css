@@ -1,0 +1,188 @@
+@import "tailwindcss";
+@import "@fontsource/hind/400.css";
+@import "@fontsource/hind/600.css";
+
+/* Anek Devanagari, cut to the one display style used here (weight 750, width 88). */
+@font-face {
+  font-family: "Anek";
+  src: url("../fonts/anek-devanagari.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 750;
+  unicode-range: U+900-97F, U+200B-200D, U+20B9, U+25CC, U+A8FB;
+}
+@font-face {
+  font-family: "Anek";
+  src: url("../fonts/anek-latin.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 750;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2026, U+2212;
+}
+
+/* Hind draws Devanagari digits with Latin shapes. These ten glyphs come from Anek instead. */
+@font-face {
+  font-family: "Digits";
+  src: url("../fonts/digits-400.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  unicode-range: U+966-96F;
+}
+@font-face {
+  font-family: "Digits";
+  src: url("../fonts/digits-600.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 600;
+  unicode-range: U+966-96F;
+}
+
+@theme {
+  --color-ink: #120000;
+  --color-haldi: #ffd014;
+  --font-sans: "Digits", "Hind", system-ui, sans-serif;
+  --font-display: "Anek", "Hind", system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-haldi font-sans text-ink antialiased;
+    font-size: 1.125rem;
+    line-height: 1.65;
+  }
+  h1,
+  h2,
+  h3,
+  .display {
+    font-family: var(--font-display);
+    font-weight: 750;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+  /* Matras above and below the line need more room than Latin capitals. */
+  html[lang="mr"] :is(h1, h2, h3, .display) {
+    line-height: 1.24;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-haldi);
+  }
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+  button {
+    cursor: pointer;
+  }
+}
+
+/* The three inks every illustration is drawn with. */
+.tone-ink {
+  --a: var(--color-haldi);
+  --b: #fff;
+  --c: var(--color-ink);
+  background: var(--color-ink);
+  color: #fff;
+}
+.tone-white {
+  --a: var(--color-ink);
+  --b: var(--color-haldi);
+  --c: #fff;
+  background: #fff;
+  color: var(--color-ink);
+}
+.tone-haldi {
+  --a: var(--color-ink);
+  --b: #fff;
+  --c: var(--color-haldi);
+  background: var(--color-haldi);
+  color: var(--color-ink);
+}
+
+/* Range input: a thick bar you can grab with a thumb. */
+.range {
+  appearance: none;
+  width: 100%;
+  height: 3rem;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.range:active {
+  cursor: grabbing;
+}
+.range::-webkit-slider-runnable-track {
+  height: 0.75rem;
+  border-radius: 99px;
+  background:
+    linear-gradient(currentColor, currentColor) 0 / var(--fill, 50%) 100% no-repeat,
+    color-mix(in srgb, currentColor 22%, transparent);
+}
+.range::-moz-range-track {
+  height: 0.75rem;
+  border-radius: 99px;
+  background: color-mix(in srgb, currentColor 22%, transparent);
+}
+.range::-moz-range-progress {
+  height: 0.75rem;
+  border-radius: 99px;
+  background: currentColor;
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-top: -0.875rem;
+  border-radius: 99px;
+  border: 0.5rem solid currentColor;
+  background: var(--thumb, #fff);
+}
+.range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 99px;
+  border: 0.5rem solid currentColor;
+  background: var(--thumb, #fff);
+}
+
+.range:focus-visible {
+  outline: none;
+}
+.range:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.range:focus-visible::-moz-range-thumb {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.card-art {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+a:hover .card-art,
+a:focus-visible .card-art {
+  transform: scale(1.05) rotate(-1.5deg);
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .card-art,
+  a:hover .card-art {
+    transition: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,7 @@
+﻿"Item","Estimate","Your quotation","Difference"
+"Large cooking vessels","18000","","=C2-B2"
+"Commercial burner and gas","12000","","=C3-B3"
+"40 steel tiffin boxes","14000","","=C4-B4"
+"Groceries for the first 15 days","20000","","=C5-B5"
+"Food registration and leaflets","6000","","=C6-B6"
+"Total","=SUM(B2:B6)","=SUM(C2:C6)","=C7-B7"

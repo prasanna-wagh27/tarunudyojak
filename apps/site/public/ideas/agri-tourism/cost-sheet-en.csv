@@ -1,0 +1,8 @@
+﻿"Item","Estimate","Your quotation","Difference"
+"Kitchen and dining shed","350000","","=C2-B2"
+"Clean toilets and bathrooms","250000","","=C3-B3"
+"Two simple guest rooms","320000","","=C4-B4"
+"Seating, play area, bullock cart","110000","","=C5-B5"
+"Water, lights and paths","120000","","=C6-B6"
+"Registration, signboard, photos","50000","","=C7-B7"
+"Total","=SUM(B2:B7)","=SUM(C2:C7)","=C8-B8"

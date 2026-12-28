@@ -1,0 +1,7 @@
+﻿"Item","Estimate","Your quotation","Difference"
+"8 HDPE vermibeds","20000","","=C2-B2"
+"40 kg earthworms","16000","","=C3-B3"
+"Shade-net shed","30000","","=C4-B4"
+"Dung and crop residue","14000","","=C5-B5"
+"Sieve, tools and bags","15000","","=C6-B6"
+"Total","=SUM(B2:B6)","=SUM(C2:C6)","=C7-B7"

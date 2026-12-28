@@ -1,0 +1,8 @@
+﻿"Item","Estimate","Your quotation","Difference"
+"Pounding or grinding machine","85000","","=C2-B2"
+"Roaster","45000","","=C3-B3"
+"Weighing scale and sealer","25000","","=C4-B4"
+"Power connection and wiring","30000","","=C5-B5"
+"Chillies and whole spices","90000","","=C6-B6"
+"Food licence, labels and pouches","25000","","=C7-B7"
+"Total","=SUM(B2:B7)","=SUM(C2:C7)","=C8-B8"

@@ -1,0 +1,7 @@
+﻿"Item","Estimate","Your quotation","Difference"
+"Motorised wooden ghana","220000","","=C2-B2"
+"Settling tanks and filter","60000","","=C3-B3"
+"Three-phase power and fitting","40000","","=C4-B4"
+"First stock of oilseed","120000","","=C5-B5"
+"Food licence, bottles and labels","40000","","=C6-B6"
+"Total","=SUM(B2:B6)","=SUM(C2:C6)","=C7-B7"

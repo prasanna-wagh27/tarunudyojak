@@ -1,0 +1,7 @@
+﻿"Item","Estimate","Your quotation","Difference"
+"20 does","180000","","=C2-B2"
+"1 breeding buck","15000","","=C3-B3"
+"Raised, airy shed","90000","","=C4-B4"
+"Fodder and feed to begin with","35000","","=C5-B5"
+"Vaccines, medicine and insurance","20000","","=C6-B6"
+"Total","=SUM(B2:B6)","=SUM(C2:C6)","=C7-B7"
