@@ -25,8 +25,8 @@ export function IdeaExplorer({ ideas, locale }: { ideas: CardIdea[]; locale: Loc
 
   return (
     <>
-      <section className="mx-auto max-w-7xl px-4 pt-8 pb-10 sm:px-6 lg:pt-14 lg:pb-14">
-        <h1 className="text-[clamp(2.75rem,8.4vw,8rem)]">
+      <section id="finder" className="mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6 lg:pt-24 lg:pb-14">
+        <h2 className="text-[clamp(2.75rem,7.4vw,7rem)]">
           <span className="block">
             {d.heroBefore}{" "}
             <span className="inline-block rounded-[0.18em] bg-ink px-[0.18em] pt-[0.27em] pb-[0.03em] leading-none whitespace-nowrap text-haldi">
@@ -35,7 +35,7 @@ export function IdeaExplorer({ ideas, locale }: { ideas: CardIdea[]; locale: Loc
             {d.heroAfter}
           </span>
           <span className="block">{d.heroQuestion}</span>
-        </h1>
+        </h2>
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-16">
           <div>
             <label htmlFor="budget" className="font-semibold">
@@ -63,9 +63,9 @@ export function IdeaExplorer({ ideas, locale }: { ideas: CardIdea[]; locale: Loc
       </section>
 
       <section id="ideas" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
-        <h2 aria-live="polite" className="mb-4 text-2xl">
+        <h3 aria-live="polite" className="mb-4 text-2xl">
           {d.fits(digits(String(fits.length), locale))}
-        </h2>
+        </h3>
         <div className={`${grid} lg:auto-rows-[minmax(20rem,auto)]`}>
           {bento(fits.length).map((tile, i) => {
             const idea = fits[i];
@@ -82,7 +82,7 @@ export function IdeaExplorer({ ideas, locale }: { ideas: CardIdea[]; locale: Loc
         </div>
         {more.length > 0 && (
           <>
-            <h2 className="mt-12 mb-4 text-2xl">{d.needsMore}</h2>
+            <h3 className="mt-12 mb-4 text-2xl">{d.needsMore}</h3>
             <div className={grid}>
               {bento(more.length).map((tile, i) => {
                 const idea = more[i];

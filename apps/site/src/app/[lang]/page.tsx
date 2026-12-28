@@ -1,8 +1,10 @@
 import { ideas, schemes } from "@content/index";
 import { digits } from "@tarunudyojak/shared";
 import { notFound } from "next/navigation";
+import { GoodIdeas } from "@/components/good-ideas";
 import { toCard } from "@/components/idea-card";
 import { IdeaExplorer } from "@/components/idea-explorer";
+import { Landing } from "@/components/landing";
 import { SchemeList } from "@/components/scheme-list";
 import { dict, isLocale } from "@/lib/i18n";
 
@@ -12,6 +14,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   const d = dict(lang);
   return (
     <>
+      <Landing locale={lang} />
+      <GoodIdeas locale={lang} />
       <IdeaExplorer ideas={ideas.map(toCard)} locale={lang} />
 
       <section id="schemes" className="tone-white">

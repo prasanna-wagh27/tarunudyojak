@@ -2,6 +2,7 @@ import { locales } from "@tarunudyojak/shared";
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
+import { BottomBar } from "@/components/bottom-bar";
 import { Footer, Header } from "@/components/chrome";
 import { dict, isLocale, siteUrl } from "@/lib/i18n";
 import "../globals.css";
@@ -10,7 +11,7 @@ type Props = { children: ReactNode; params: Promise<{ lang: string }> };
 
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
-export const viewport: Viewport = { themeColor: "#ffd014" };
+export const viewport: Viewport = { themeColor: "#ffd014", viewportFit: "cover" };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
@@ -41,13 +42,14 @@ export default async function Layout({ children, params }: Props) {
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-10 focus:rounded-full focus:bg-ink focus:px-5 focus:py-2 focus:text-haldi"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-2 focus:text-haldi"
         >
           {dict(lang).skip}
         </a>
         <Header locale={lang} />
         <main id="main">{children}</main>
         <Footer locale={lang} />
+        <BottomBar locale={lang} />
       </body>
     </html>
   );

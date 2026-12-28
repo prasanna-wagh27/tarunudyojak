@@ -44,7 +44,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 4rem;
     -webkit-text-size-adjust: 100%;
   }
   body {
@@ -163,6 +163,31 @@
   outline-offset: 3px;
 }
 
+/* The landing street: every item stands on the horizon and rises into place once. */
+.scene-item {
+  position: absolute;
+  bottom: 0;
+  left: var(--x);
+  width: var(--w);
+  translate: 0 var(--sink);
+}
+.scene-item svg {
+  display: block;
+  width: 100%;
+  animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) var(--delay) backwards;
+}
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+@media (min-width: 48rem) {
+  .scene-item {
+    left: var(--x-lg);
+    width: var(--w-lg);
+  }
+}
+
 .card-art {
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -179,6 +204,9 @@ a:focus-visible .card-art {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .scene-item svg {
+    animation: none;
   }
   .card-art,
   a:hover .card-art {

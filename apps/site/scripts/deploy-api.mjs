@@ -21,7 +21,7 @@ const files = readdirSync(out, { recursive: true, withFileTypes: true })
   .map((f) => relative(out, join(f.parentPath, f.name)).split(sep).join("/"));
 
 const main = `
-${files.map((f, i) => `import f${i} from "./f${i}.bin";`).join("\n")}
+${files.map((_, i) => `import f${i} from "./f${i}.bin";`).join("\n")}
 const files = new Map([${files.map((f, i) => `[${JSON.stringify(`/${f}`)}, f${i}]`).join(",")}]);
 const types = { html: "text/html; charset=utf-8", txt: "text/plain; charset=utf-8", js: "text/javascript; charset=utf-8", css: "text/css; charset=utf-8", xml: "application/xml", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", webp: "image/webp", woff2: "font/woff2", pdf: "application/pdf", csv: "text/csv; charset=utf-8", json: "application/json" };
 export default {
