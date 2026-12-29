@@ -56,6 +56,24 @@ const drawings: Record<string, ReactNode> = {
       <circle cx="72" cy="221" r="2.5" fill={c} />
     </>
   ),
+  "dairy-brand": (
+    <>
+      <path
+        d="M166 60h68v32q0 14 14 27 20 18 20 44v97q0 20-20 20h-96q-20 0-20-20v-97q0-26 20-44 14-13 14-27z"
+        fill={b}
+      />
+      <rect x="156" y="28" width="88" height="34" rx="8" fill={a} />
+      <path d="M176 38v14M192 38v14M208 38v14M224 38v14" {...line(c, 4)} />
+      <path d="M132 170h136v70H132z" fill={a} />
+      <path d="M200 178q-20 26-20 38a20 20 0 0 0 40 0q0-12-20-38z" fill={b} />
+      <ellipse cx="66" cy="192" rx="38" ry="14" fill={b} />
+      <path d="M34 200q-26 18-26 42 0 38 58 38t58-38q0-24-26-42z" fill={a} />
+      <rect x="24" y="190" width="84" height="16" rx="8" fill={a} />
+      <path d="M14 236q52 20 104 0" {...line(c, 5)} />
+      <path d="M284 234h50v46h-50zM340 234h50v46h-50zM312 182h50v46h-50z" fill={b} />
+      <path d="M296 248h12M352 262h12M326 198h12" {...line(a, 5)} />
+    </>
+  ),
   vermicompost: (
     <>
       <path d="M200 140V66" {...line(a, 9)} />

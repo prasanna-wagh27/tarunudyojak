@@ -71,6 +71,19 @@ export default async function IdeaPage({ params }: Props) {
       </div>,
     ],
   ];
+  if (idea.plan.length)
+    sections.push([
+      "plan",
+      d.plan,
+      <ul key="pl" className="grid gap-3 sm:grid-cols-2">
+        {idea.plan.map((p) => (
+          <li key={p.title.en} className="rounded-tile border border-line p-5 sm:p-6">
+            <h3 className="text-2xl">{p.title[lang]}</h3>
+            <p className="mt-2">{digits(p.body[lang], lang)}</p>
+          </li>
+        ))}
+      </ul>,
+    ]);
   if (idea.photos.length)
     sections.push(["photos", d.photos, <Photos key="p" photos={idea.photos} locale={lang} />]);
   if (idea.videos.length)

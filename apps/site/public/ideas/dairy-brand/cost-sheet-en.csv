@@ -1,0 +1,8 @@
+﻿"Item","Estimate","Your quotation","Difference"
+"Small milk chiller","50000","","=C2-B2"
+"Glass bottles, caps and crates","35000","","=C3-B3"
+"Printer for milking time and village","25000","","=C4-B4"
+"Vessels for curd, paneer and ghee","25000","","=C5-B5"
+"Milk for the first 10 days","25000","","=C6-B6"
+"Logo, labels, test strips and registration","15000","","=C7-B7"
+"Total","=SUM(B2:B7)","=SUM(C2:C7)","=C8-B8"

@@ -2,6 +2,7 @@ import { rupeesShort } from "@tarunudyojak/shared";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { FeaturedIdea } from "@/components/featured-idea";
 import { GoodIdeas } from "@/components/good-ideas";
 import { Landing } from "@/components/landing";
 import { budgets } from "@/lib/budgets";
@@ -15,6 +16,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <Landing locale={lang} />
+      <FeaturedIdea locale={lang} />
       <GoodIdeas locale={lang} />
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">

@@ -1,6 +1,7 @@
 import { startCost } from "@tarunudyojak/shared";
 import agriTourism from "./ideas/agri-tourism";
 import coldPressedOil from "./ideas/cold-pressed-oil";
+import dairyBrand from "./ideas/dairy-brand";
 import droneSpraying from "./ideas/drone-spraying";
 import goatFarming from "./ideas/goat-farming";
 import masalaUnit from "./ideas/masala-unit";
@@ -14,6 +15,7 @@ export const ideas = [
   tiffinService,
   vermicompost,
   oysterMushroom,
+  dairyBrand,
   solarService,
   masalaUnit,
   goatFarming,

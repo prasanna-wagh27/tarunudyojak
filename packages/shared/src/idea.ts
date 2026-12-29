@@ -26,6 +26,8 @@ export const ideaSchema = z.object({
   tagline: localized,
   facts: z.object({ space: localized, people: localized, firstSale: localized }),
   overview: z.array(localized).min(2),
+  /** Optional brand plan: the decisions that make this idea different, one short card each. */
+  plan: z.array(z.object({ title: localized, body: localized })).default([]),
   /** One-time cost of starting small. The total is what the home page budget filter uses. */
   costs: z.array(z.object({ item: localized, amount: z.number().int().positive() })).min(3),
   /** Starting values for the earnings calculator. */
