@@ -23,8 +23,8 @@ export function Calculator({ earnings: e, locale }: { earnings: Idea["earnings"]
   const count = (n: number) => digits(groupIndian(n), locale);
 
   return (
-    <div className="tone-ink grid gap-8 rounded-tile p-6 sm:p-8 md:grid-cols-[1.2fr_1fr] md:gap-10">
-      <div className="space-y-4">
+    <div className="tone-ink grid gap-6 rounded-tile p-5 sm:p-8 md:grid-cols-[1.2fr_1fr] md:gap-10">
+      <div className="space-y-4 max-md:order-2">
         <Slider
           label={e.unit[locale]}
           value={units}
@@ -58,8 +58,8 @@ export function Calculator({ earnings: e, locale }: { earnings: Idea["earnings"]
           onChange={setFixed}
         />
       </div>
-      <div className="flex flex-col">
-        <output aria-live="polite" className="block">
+      <div className="flex flex-col max-md:contents">
+        <output aria-live="polite" className="block max-md:order-1">
           <span className="block">{left < 0 ? d.loss[e.period] : d.left[e.period]}</span>
           <span
             className={`display block text-5xl tabular-nums lg:text-6xl ${left < 0 ? "text-white" : "text-haldi"}`}
@@ -67,12 +67,12 @@ export function Calculator({ earnings: e, locale }: { earnings: Idea["earnings"]
             {rupees(Math.abs(left), locale)}
           </span>
         </output>
-        <dl className="mt-6 space-y-2 border-t border-white/25 pt-4">
+        <dl className="max-md:order-3 md:mt-6 space-y-2 border-t border-white/25 pt-4">
           <Row k={d.sales} v={rupees(units * price, locale)} />
           <Row k={d.running} v={rupees(units * unitCost + fixed, locale)} />
           <Row k={d.breakEven} v={even === null ? d.never : count(even)} />
         </dl>
-        <p className="mt-auto pt-6 text-base leading-relaxed">
+        <p className="max-md:order-4 md:mt-auto md:pt-6 text-base leading-relaxed">
           {e.note[locale]} {d.beforeTax}
         </p>
       </div>

@@ -1,5 +1,6 @@
 import { ideas } from "@content/index";
 import { notFound } from "next/navigation";
+import { EbookOffer } from "@/components/ebook-offer";
 import { toCard } from "@/components/idea-card";
 import { IdeaLibrary } from "@/components/idea-library";
 import { PageHead } from "@/components/page-head";
@@ -17,6 +18,9 @@ export default async function IdeasPage({ params }: Props) {
     <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
       <PageHead title={d.ideasTitle} intro={d.ideasIntro} />
       <IdeaLibrary ideas={ideas.map(toCard)} locale={lang} />
+      <div className="mt-3">
+        <EbookOffer id="ideas" ask={d.ebooks.ideasAsk} why={d.ebooks.ideasWhy} locale={lang} />
+      </div>
     </div>
   );
 }

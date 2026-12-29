@@ -19,9 +19,9 @@ export function Videos({
   const tone = categoryTone[idea.category];
   const [playing, setPlaying] = useState<string | null>(null);
   return (
-    <div className="grid gap-5 sm:grid-cols-2">
+    <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-5 sm:p-0">
       {idea.videos.map((v) => (
-        <figure key={v.youtubeId}>
+        <figure key={v.youtubeId} className="w-[82%] shrink-0 snap-start only:w-full sm:w-auto">
           <div className={`${tone} relative aspect-video overflow-hidden rounded-tile`}>
             {playing === v.youtubeId ? (
               <iframe

@@ -7,7 +7,7 @@ import { NavLinks } from "./nav-links";
 
 export function Header({ locale }: { locale: Locale }) {
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white">
+    <header className="z-40 md:sticky md:top-0 border-b border-line bg-white">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href={`/${locale}`} className="display text-[1.625rem] whitespace-nowrap lg:text-3xl">
           {dict(locale).brand}

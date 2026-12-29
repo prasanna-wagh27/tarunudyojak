@@ -19,9 +19,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <Landing locale={lang} />
       <FeaturedIdea locale={lang} />
       <GoodIdeas locale={lang} />
-      <Ebooks locale={lang} />
 
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
+      <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:pb-24">
         <div className="tone-haldi rounded-tile p-5 sm:p-10 lg:p-12">
           <h2 className="text-[2rem] lg:text-6xl">{d.amountTitle}</h2>
           <p className="mt-2 lg:mt-4 lg:text-xl">{d.amountIntro}</p>
@@ -58,6 +57,8 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           ))}
         </div>
       </section>
+
+      <Ebooks locale={lang} />
     </>
   );
 }

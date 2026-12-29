@@ -1,14 +1,23 @@
 import { ideas, schemes } from "@content/index";
-import { digits, type Localized, locales, rupees, rupeesShort, startCost } from "@tarunudyojak/shared";
+import {
+  digits,
+  type Localized,
+  locales,
+  rupees,
+  rupeesShort,
+  startCost,
+  surplus,
+} from "@tarunudyojak/shared";
 import { ArrowLeft, Download, Share2 } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Art } from "@/components/art";
 import { Calculator } from "@/components/calculator";
-import { Ebooks } from "@/components/ebooks";
+import { EbookOffer } from "@/components/ebook-offer";
 import { IdeaCard, toCard } from "@/components/idea-card";
+import { JumpBar } from "@/components/jump-bar";
 import { Photos, Videos } from "@/components/media";
 import { SchemeList } from "@/components/scheme-list";
 import { dict, isLocale, siteUrl } from "@/lib/i18n";
@@ -51,6 +60,7 @@ export default async function IdeaPage({ params }: Props) {
   const { lang, idea } = await load(params);
   const d = dict(lang);
   const cost = startCost(idea);
+  const e = idea.earnings;
   const largest = Math.max(...idea.costs.map((c) => c.amount));
   const url = `${siteUrl}/${lang}/ideas/${idea.slug}`;
   const base = `/ideas/${idea.slug}`;
@@ -87,15 +97,6 @@ export default async function IdeaPage({ params }: Props) {
     ]);
   if (idea.photos.length)
     sections.push(["photos", d.photos, <Photos key="p" photos={idea.photos} locale={lang} />]);
-  if (idea.videos.length)
-    sections.push([
-      "videos",
-      d.watch,
-      <div key="v">
-        <Videos idea={{ slug: idea.slug, category: idea.category, videos: idea.videos }} locale={lang} />
-        <p className="mt-5 text-base">{d.watchNote}</p>
-      </div>,
-    ]);
   sections.push(
     [
       "costs",
@@ -142,23 +143,34 @@ export default async function IdeaPage({ params }: Props) {
     [
       "steps",
       d.steps,
-      <ol key="s" className="space-y-7">
+      <ol key="s" className="space-y-8">
         {idea.steps.map((s, i) => (
-          <li key={s.title.en} className="flex gap-5">
+          <li key={s.title.en} className="grid grid-cols-[auto_1fr] items-center gap-x-4 sm:gap-x-5">
             <span
               aria-hidden
               className="display grid size-11 shrink-0 place-items-center rounded-btn bg-haldi text-2xl"
             >
               {digits(String(i + 1), lang)}
             </span>
-            <div>
-              <h3 className="flex min-h-11 items-center text-2xl">{s.title[lang]}</h3>
-              <p className="mt-1 max-w-[58ch]">{digits(s.body[lang], lang)}</p>
-            </div>
+            <h3 className="text-2xl">{s.title[lang]}</h3>
+            <p className="col-span-2 mt-2.5 max-w-[58ch] sm:col-span-1 sm:col-start-2 sm:mt-1">
+              {digits(s.body[lang], lang)}
+            </p>
           </li>
         ))}
       </ol>,
     ],
+  );
+  if (idea.videos.length)
+    sections.push([
+      "videos",
+      d.watch,
+      <div key="v">
+        <Videos idea={{ slug: idea.slug, category: idea.category, videos: idea.videos }} locale={lang} />
+        <p className="mt-5 text-base">{d.watchNote}</p>
+      </div>,
+    ]);
+  sections.push(
     ["customers", d.customers, <Points key="cu" items={idea.customers} lang={lang} />],
     ["risks", d.risks, <Points key="r" items={idea.risks} lang={lang} mark="before:bg-chilli" />],
     [
@@ -185,6 +197,7 @@ export default async function IdeaPage({ params }: Props) {
 
   const facts = [
     [d.toStart, rupeesShort(cost, lang)],
+    [`${d.left[e.period]} (${d.estimate})`, rupees(surplus(e.units, e.price, e.unitCost, e.fixedCost), lang)],
     [d.space, idea.facts.space[lang]],
     [d.people, idea.facts.people[lang]],
     [d.firstSale, idea.facts.firstSale[lang]],
@@ -228,19 +241,26 @@ export default async function IdeaPage({ params }: Props) {
         </div>
       </header>
 
-      <div className="border-y border-line">
-        <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-6 px-4 py-8 sm:px-6 lg:grid-cols-4">
+      <JumpBar
+        label={d.onThisPage}
+        items={sections.map(([id, title]) => [id, d.jump[id] ?? title] as [string, string])}
+      />
+
+      <div className="lg:border-y lg:border-line">
+        <dl className="mx-auto max-w-7xl divide-y divide-line px-4 pt-2 sm:px-6 lg:flex lg:justify-between lg:gap-8 lg:divide-y-0 lg:py-8">
           {facts.map(([k, v]) => (
-            <div key={k}>
-              <dt className="mb-0.5 text-base">{k}</dt>
-              <dd className="display text-2xl lg:text-3xl">{digits(v ?? "", lang)}</dd>
+            <div key={k} className="flex items-center justify-between gap-6 py-3 lg:block lg:py-0">
+              <dt className="max-w-[55%] shrink-0 lg:max-w-none lg:mb-0.5 lg:text-base">{k}</dt>
+              <dd className="display text-right text-[1.375rem] lg:text-left lg:text-2xl">
+                {digits(v ?? "", lang)}
+              </dd>
             </div>
           ))}
         </dl>
       </div>
 
       <div>
-        <div className="mx-auto grid max-w-7xl gap-14 px-4 py-14 sm:px-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-20 lg:py-20">
+        <div className="mx-auto grid max-w-7xl gap-14 px-4 py-12 sm:px-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-20 lg:py-20">
           <aside className="hidden lg:block">
             <nav aria-label={d.onThisPage} className="sticky top-10">
               <ul className="space-y-2 border-l-4 border-haldi pl-5">
@@ -255,12 +275,17 @@ export default async function IdeaPage({ params }: Props) {
               <ShareLink label={d.share} text={`${idea.title[lang]}\n${url}`} />
             </nav>
           </aside>
-          <div className="max-w-4xl space-y-16 lg:space-y-20">
+          <div className="max-w-4xl space-y-14 lg:space-y-20">
             {sections.map(([id, title, body]) => (
-              <section key={id} id={id}>
-                <h2 className="mb-6 text-3xl lg:text-4xl">{title}</h2>
-                {body}
-              </section>
+              <Fragment key={id}>
+                <section id={id}>
+                  <h2 className="mb-4 text-3xl lg:mb-6 lg:text-4xl">{title}</h2>
+                  {body}
+                </section>
+                {id === "steps" && (
+                  <EbookOffer id="start" ask={d.ebooks.readAsk} why={d.ebooks.readWhy} locale={lang} />
+                )}
+              </Fragment>
             ))}
             <div className="lg:hidden">
               <ShareLink label={d.share} text={`${idea.title[lang]}\n${url}`} />
@@ -269,14 +294,15 @@ export default async function IdeaPage({ params }: Props) {
         </div>
       </div>
 
-      <Ebooks locale={lang} />
-
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
         <h2 className="mb-6 text-3xl lg:text-4xl">{d.next}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {similar.map((s, i) => (
             <IdeaCard key={s.slug} idea={s} locale={lang} tile={i === 2 ? "wide" : "small"} />
           ))}
+        </div>
+        <div className="mt-4">
+          <EbookOffer id="ideas" ask={d.ebooks.otherAsk} why={d.ebooks.otherWhy} locale={lang} />
         </div>
       </section>
     </article>
