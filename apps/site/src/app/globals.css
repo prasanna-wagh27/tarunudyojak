@@ -257,6 +257,16 @@
   }
 }
 
+.popup {
+  animation: popup 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes popup {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
 .card-art {
   transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -275,6 +285,9 @@ a:focus-visible .card-art {
     scroll-behavior: auto;
   }
   .scene-item svg {
+    animation: none;
+  }
+  .popup {
     animation: none;
   }
   .card-art,

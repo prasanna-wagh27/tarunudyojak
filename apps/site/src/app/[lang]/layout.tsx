@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { BottomBar } from "@/components/bottom-bar";
 import { Footer, Header } from "@/components/chrome";
+import { EbookPopup } from "@/components/ebook-popup";
 import { dict, isLocale, siteUrl } from "@/lib/i18n";
 import "../globals.css";
 
@@ -65,6 +66,7 @@ export default async function Layout({ children, params }: Props) {
         <main id="main">{children}</main>
         <Footer locale={lang} />
         <BottomBar locale={lang} />
+        <EbookPopup locale={lang} />
       </body>
     </html>
   );

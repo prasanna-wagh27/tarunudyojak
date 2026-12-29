@@ -7,6 +7,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { Art } from "@/components/art";
 import { Calculator } from "@/components/calculator";
+import { Ebooks } from "@/components/ebooks";
 import { IdeaCard, toCard } from "@/components/idea-card";
 import { Photos, Videos } from "@/components/media";
 import { SchemeList } from "@/components/scheme-list";
@@ -267,6 +268,8 @@ export default async function IdeaPage({ params }: Props) {
           </div>
         </div>
       </div>
+
+      <Ebooks locale={lang} />
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
         <h2 className="mb-6 text-3xl lg:text-4xl">{d.next}</h2>
