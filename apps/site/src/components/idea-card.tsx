@@ -2,9 +2,10 @@ import { type Idea, type Locale, rupeesShort, startCost, type Tile } from "@taru
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
 import { dict } from "@/lib/i18n";
+import { categoryTone } from "@/lib/tones";
 import { Art } from "./art";
 
-/** Only what a card shows, so the home page doesn't ship every detail page's copy. */
+/** Only what a card shows, so list pages don't ship every detail page's copy. */
 export type CardIdea = Pick<Idea, "slug" | "category" | "title" | "tagline"> & { cost: number };
 export const toCard = (i: Idea): CardIdea => ({
   slug: i.slug,
@@ -21,45 +22,28 @@ const span: Record<Tile, string> = {
   full: "sm:col-span-2 lg:col-span-4",
 };
 
-export function IdeaCard({
-  idea,
-  locale,
-  tile,
-  tone,
-}: {
-  idea: CardIdea;
-  locale: Locale;
-  tile: Tile;
-  tone: "ink" | "white";
-}) {
+export function IdeaCard({ idea, locale, tile }: { idea: CardIdea; locale: Locale; tile: Tile }) {
   const d = dict(locale);
   const side = tile === "wide" || tile === "full";
   return (
     <Link
       href={`/${locale}/ideas/${idea.slug}`}
-      className={`tone-${tone} group relative flex min-h-72 overflow-hidden rounded-3xl p-6 focus-visible:outline-ink ${span[tile]} ${
-        side ? "flex-col sm:flex-row sm:items-stretch sm:gap-4" : "flex-col"
-      }`}
+      className={`flex flex-col overflow-hidden rounded-tile border border-line bg-white transition-colors hover:border-ink ${span[tile]} ${side ? "sm:flex-row-reverse" : tile === "small" ? "max-sm:flex-row" : ""}`}
       style={{ viewTransitionName: `idea-${idea.slug}` }}
     >
       <div
-        className={
+        className={`${categoryTone[idea.category]} flex items-center justify-center overflow-hidden p-5 ${
           side
-            ? "order-first flex h-40 items-center justify-center sm:order-last sm:h-auto sm:w-1/2"
+            ? "h-44 sm:h-auto sm:w-1/2"
             : tile === "hero"
-              ? "flex min-h-44 flex-1 items-center justify-center py-4"
-              : "flex h-40 items-center justify-center"
-        }
+              ? "h-52 lg:h-auto lg:min-h-0 lg:flex-1"
+              : "max-sm:w-2/5 max-sm:shrink-0 max-sm:p-3 sm:h-44"
+        }`}
       >
-        <Art
-          slug={idea.slug}
-          className={`card-art h-full w-full ${tile === "hero" ? "max-h-80" : "max-h-56"}`}
-        />
+        <Art slug={idea.slug} className="card-art size-full max-h-80" />
       </div>
-      <div
-        className={`flex flex-1 flex-col ${tile === "hero" ? "flex-none" : "pt-4"} ${side ? "sm:pt-0" : ""}`}
-      >
-        <h3 className={tile === "hero" ? "text-4xl lg:text-5xl" : side ? "text-3xl" : "text-2xl"}>
+      <div className={`flex flex-col p-5 ${tile === "hero" ? "" : "flex-1"}`}>
+        <h3 className={tile === "hero" ? "text-3xl lg:text-4xl" : side ? "text-3xl" : "text-2xl"}>
           {idea.title[locale]}
         </h3>
         {tile !== "small" && (
@@ -68,14 +52,11 @@ export function IdeaCard({
         <p className="mt-auto flex items-end justify-between gap-3 pt-4">
           <span className="leading-tight">
             <span className="block text-sm">{d.startsAt}</span>
-            <span className={`display text-2xl ${tone === "ink" ? "text-haldi" : ""}`}>
-              {rupeesShort(idea.cost, locale)}
-            </span>
+            <span className="display text-2xl">{rupeesShort(idea.cost, locale)}</span>
           </span>
-          <ArrowUpRight
-            aria-hidden
-            className={`size-11 shrink-0 rounded-full p-2.5 ${tone === "ink" ? "bg-haldi text-ink" : "bg-ink text-haldi"}`}
-          />
+          <span className="chip">
+            <ArrowUpRight aria-hidden className="size-5" />
+          </span>
         </p>
       </div>
     </Link>

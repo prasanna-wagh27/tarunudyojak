@@ -2,12 +2,14 @@ import type { ReactNode } from "react";
 
 /*
  * One illustration per idea, drawn in three flat inks:
- *   --a main shape, --b highlight, --c the ground it sits on.
+ *   --a main shape, --b highlight, --c the ground it sits on. --d and --sun are optional accents.
  * The .tone-* classes set the inks, so the same drawing works on any card.
  */
 const a = "var(--a)";
 const b = "var(--b)";
 const c = "var(--c)";
+const d = "var(--d, var(--a))";
+const sun = "var(--sun, var(--b))";
 const line = (stroke: string, w: number) =>
   ({ fill: "none", stroke, strokeWidth: w, strokeLinecap: "round", strokeLinejoin: "round" }) as const;
 
@@ -57,7 +59,7 @@ const drawings: Record<string, ReactNode> = {
   vermicompost: (
     <>
       <path d="M200 140V66" {...line(a, 9)} />
-      <path d="M200 92q-6-52-70-54 4 56 70 54z" fill={a} />
+      <path d="M200 92q-6-52-70-54 4 56 70 54z" fill={d} />
       <path d="M200 74q4-54 72-58-2 60-72 58z" fill={b} />
       <path d="M200 90q-26-26-48-38M200 72q24-26 48-40" {...line(c, 4)} />
       <path d="M10 156q48-22 96-10t94-4 96 4 94-2v146q0 10-10 10H20q-10 0-10-10z" fill={a} />
@@ -108,10 +110,10 @@ const drawings: Record<string, ReactNode> = {
   ),
   "solar-service": (
     <>
-      <circle cx="318" cy="70" r="36" fill={b} />
+      <circle cx="318" cy="70" r="36" fill={sun} />
       <path
         d="M318 14v-10M318 136v-10M262 70h-10M384 70h-10M278 30l-7-7M358 30l7-7M278 110l-7 7M358 110l7 7"
-        {...line(b, 8)}
+        {...line(sun, 8)}
       />
       <path d="M96 268l28-44M286 268l-22-44" {...line(b, 12)} />
       <path d="M84 84h196q8 0 11 8l45 128q3 10-7 10H40q-10 0-8-10L74 92q2-8 10-8z" fill={a} />
@@ -197,8 +199,8 @@ const drawings: Record<string, ReactNode> = {
       <path d="M168 114h64l-8 34h-48z" fill={b} />
       <path d="M96 118h208" {...line(a, 7)} />
       <path d="M96 118v8M304 118v8M136 118v8M264 118v8" {...line(a, 10)} />
-      <path d="M0 300q200-86 400 0z" fill={a} />
-      <g fill={a}>
+      <path d="M0 300q200-86 400 0z" fill="var(--crop, var(--a))" />
+      <g fill="var(--crop, var(--a))">
         {[40, 92, 146, 200, 254, 308, 360].map((x) => {
           const y = 252 + Math.abs(x - 200) * 0.14;
           return <path key={x} d={`M${x} ${y + 24}q-26-10-22-38 22 4 22 26 0-22 22-26 4 28-22 38z`} />;
@@ -209,12 +211,12 @@ const drawings: Record<string, ReactNode> = {
   ),
   "agri-tourism": (
     <>
-      <circle cx="92" cy="84" r="46" fill={b} />
+      <circle cx="92" cy="84" r="46" fill={sun} />
       <path d="M0 214q70-92 150-34 86-96 250 18v102H0z" fill={a} />
       <path d="M0 262q110-46 400-8v46H0z" fill={c} />
       <path d="M0 274q110-46 400-8" {...line(b, 7)} />
       <path d="M172 162h152v98H172z" fill={b} />
-      <path d="M194 96h108l50 72H144z" fill={a} stroke={c} strokeWidth="6" strokeLinejoin="round" />
+      <path d="M194 96h108l50 72H144z" fill={d} stroke={c} strokeWidth="6" strokeLinejoin="round" />
       <path d="M170 142h156M188 118h120M220 98l-14 68M248 98v68M276 98l14 68" {...line(c, 4)} />
       <path d="M232 260v-52q0-16 16-16t16 16v52z" fill={a} />
       <path d="M188 196h28v26h-28zM280 196h28v26h-28z" fill={a} />

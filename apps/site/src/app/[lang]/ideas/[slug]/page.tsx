@@ -11,6 +11,7 @@ import { IdeaCard, toCard } from "@/components/idea-card";
 import { Photos, Videos } from "@/components/media";
 import { SchemeList } from "@/components/scheme-list";
 import { dict, isLocale, siteUrl } from "@/lib/i18n";
+import { categoryTone } from "@/lib/tones";
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 
@@ -77,7 +78,7 @@ export default async function IdeaPage({ params }: Props) {
       "videos",
       d.watch,
       <div key="v">
-        <Videos idea={{ slug: idea.slug, videos: idea.videos }} locale={lang} />
+        <Videos idea={{ slug: idea.slug, category: idea.category, videos: idea.videos }} locale={lang} />
         <p className="mt-5 text-base">{d.watchNote}</p>
       </div>,
     ]);
@@ -94,7 +95,7 @@ export default async function IdeaPage({ params }: Props) {
                   {c.item[lang]}
                   <span
                     aria-hidden
-                    className="mt-1 block h-2.5 rounded-full bg-haldi"
+                    className="mt-1 block h-2.5 rounded-[3px] bg-haldi"
                     style={{ width: `${(c.amount / largest) * 100}%` }}
                   />
                 </th>
@@ -132,7 +133,7 @@ export default async function IdeaPage({ params }: Props) {
           <li key={s.title.en} className="flex gap-5">
             <span
               aria-hidden
-              className="display grid size-12 shrink-0 place-items-center rounded-full bg-haldi pt-1 text-2xl"
+              className="display grid size-12 shrink-0 place-items-center rounded-btn bg-haldi pt-1 text-2xl"
             >
               {digits(String(i + 1), lang)}
             </span>
@@ -145,7 +146,7 @@ export default async function IdeaPage({ params }: Props) {
       </ol>,
     ],
     ["customers", d.customers, <Points key="cu" items={idea.customers} lang={lang} />],
-    ["risks", d.risks, <Points key="r" items={idea.risks} lang={lang} />],
+    ["risks", d.risks, <Points key="r" items={idea.risks} lang={lang} mark="before:bg-chilli" />],
     [
       "licences",
       d.licences,
@@ -192,9 +193,9 @@ export default async function IdeaPage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <header className="tone-haldi mx-auto max-w-7xl px-4 pt-2 pb-10 sm:px-6 lg:pb-14">
+      <header className="mx-auto max-w-7xl px-4 pt-2 pb-10 sm:px-6 lg:pb-14">
         <Link
-          href={`/${lang}#ideas`}
+          href={`/${lang}/ideas`}
           className="inline-flex items-center gap-2 py-2 font-semibold underline-offset-4 hover:underline"
         >
           <ArrowLeft aria-hidden className="size-5" />
@@ -205,22 +206,26 @@ export default async function IdeaPage({ params }: Props) {
             <h1 className="mt-2 text-[clamp(2.75rem,7.5vw,6rem)]">{idea.title[lang]}</h1>
             <p className="mt-4 max-w-[44ch] text-xl leading-relaxed">{idea.tagline[lang]}</p>
           </div>
-          <Art slug={idea.slug} className="order-first max-h-52 w-full md:order-none md:max-h-none" />
+          <div
+            className={`${categoryTone[idea.category]} order-first rounded-tile p-6 md:order-none md:p-10`}
+          >
+            <Art slug={idea.slug} className="max-h-44 w-full md:max-h-80" />
+          </div>
         </div>
       </header>
 
-      <div className="tone-ink">
+      <div className="border-y border-line">
         <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-6 px-4 py-8 sm:px-6 lg:grid-cols-4">
           {facts.map(([k, v]) => (
             <div key={k}>
               <dt className="text-base">{k}</dt>
-              <dd className="display text-2xl text-haldi lg:text-3xl">{digits(v ?? "", lang)}</dd>
+              <dd className="display text-2xl lg:text-3xl">{digits(v ?? "", lang)}</dd>
             </div>
           ))}
         </dl>
       </div>
 
-      <div className="tone-white">
+      <div>
         <div className="mx-auto grid max-w-7xl gap-14 px-4 py-14 sm:px-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-20 lg:py-20">
           <aside className="hidden lg:block">
             <nav aria-label={d.onThisPage} className="sticky top-10">
@@ -250,17 +255,11 @@ export default async function IdeaPage({ params }: Props) {
         </div>
       </div>
 
-      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:py-20">
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
         <h2 className="mb-6 text-3xl lg:text-4xl">{d.next}</h2>
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {similar.map((s, i) => (
-            <IdeaCard
-              key={s.slug}
-              idea={s}
-              locale={lang}
-              tile={i === 2 ? "wide" : "small"}
-              tone={i === 1 ? "white" : "ink"}
-            />
+            <IdeaCard key={s.slug} idea={s} locale={lang} tile={i === 2 ? "wide" : "small"} />
           ))}
         </div>
       </section>
@@ -268,13 +267,21 @@ export default async function IdeaPage({ params }: Props) {
   );
 }
 
-function Points({ items, lang }: { items: Localized[]; lang: keyof Localized }) {
+function Points({
+  items,
+  lang,
+  mark = "before:bg-haldi",
+}: {
+  items: Localized[];
+  lang: keyof Localized;
+  mark?: string;
+}) {
   return (
     <ul className="max-w-[64ch] space-y-3">
       {items.map((p) => (
         <li
           key={p.en}
-          className="relative pl-8 before:absolute before:top-[0.45em] before:left-0 before:size-3.5 before:rounded-full before:bg-haldi before:ring-2 before:ring-ink"
+          className={`relative pl-8 before:absolute before:top-[0.45em] before:left-0 before:size-3 before:rounded-[3px] ${mark}`}
         >
           {digits(p[lang], lang)}
         </li>
@@ -288,12 +295,11 @@ function FileLink({ href, title, note }: { href: string; title: string; note?: s
     <a
       href={href}
       download
-      className="group flex items-center gap-5 rounded-2xl bg-haldi p-5 hover:bg-ink hover:text-white focus-visible:outline-ink"
+      className="flex items-center gap-4 rounded-tile border border-line p-5 transition-colors hover:border-ink"
     >
-      <Download
-        aria-hidden
-        className="size-12 shrink-0 rounded-full bg-ink p-3 text-haldi group-hover:bg-haldi group-hover:text-ink"
-      />
+      <span className="chip size-11 bg-haldi">
+        <Download aria-hidden className="size-5" />
+      </span>
       <span className="leading-snug">
         <span className="display block text-xl">{title}</span>
         {note && <span className="text-base">{note}</span>}
@@ -308,7 +314,7 @@ function ShareLink({ label, text }: { label: string; text: string }) {
       href={`https://wa.me/?text=${encodeURIComponent(text)}`}
       target="_blank"
       rel="noreferrer"
-      className="mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-semibold text-haldi hover:bg-haldi hover:text-ink"
+      className="btn btn-dark mt-8"
     >
       <Share2 aria-hidden className="size-5" />
       {label}

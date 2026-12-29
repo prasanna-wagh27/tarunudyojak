@@ -11,7 +11,10 @@ const names = { mr: "मराठी", en: "English" };
 export function LangSwitch({ locale }: { locale: Locale }) {
   const path = usePathname();
   return (
-    <nav aria-label={dict(locale).language} className="flex rounded-full bg-ink p-1 text-base font-semibold">
+    <nav
+      aria-label={dict(locale).language}
+      className="flex rounded-btn border border-line p-[3px] text-base font-semibold"
+    >
       {locales.map((l) => (
         <Link
           key={l}
@@ -19,7 +22,7 @@ export function LangSwitch({ locale }: { locale: Locale }) {
           hrefLang={l}
           lang={l}
           aria-current={l === locale ? "true" : undefined}
-          className="rounded-full px-3 py-1 text-white hover:text-haldi aria-[current]:bg-haldi aria-[current]:text-ink sm:px-4"
+          className="rounded-[4px] px-3 py-0.5 hover:underline underline-offset-4 aria-[current]:bg-ink aria-[current]:text-white aria-[current]:no-underline"
         >
           {names[l]}
         </Link>

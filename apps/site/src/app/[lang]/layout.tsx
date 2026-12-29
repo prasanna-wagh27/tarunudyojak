@@ -11,7 +11,7 @@ type Props = { children: ReactNode; params: Promise<{ lang: string }> };
 
 export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((lang) => ({ lang }));
-export const viewport: Viewport = { themeColor: "#ffd014", viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#ffffff", viewportFit: "cover" };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang } = await params;
@@ -42,7 +42,7 @@ export default async function Layout({ children, params }: Props) {
       <body>
         <a
           href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-full focus:bg-ink focus:px-5 focus:py-2 focus:text-haldi"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-btn focus:bg-ink focus:px-5 focus:py-2 focus:text-haldi"
         >
           {dict(lang).skip}
         </a>

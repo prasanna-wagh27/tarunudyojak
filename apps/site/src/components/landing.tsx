@@ -1,76 +1,117 @@
 import { ideas } from "@content/index";
 import type { Locale } from "@tarunudyojak/shared";
-import { ArrowDown } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { dict } from "@/lib/i18n";
+import { pageHref } from "@/lib/pages";
 import { Art } from "./art";
+
+const ink = "var(--color-ink)";
+const haldi = "var(--color-haldi)";
+const leaf = "var(--color-leaf)";
+const chilli = "var(--color-chilli)";
+const white = "#fff";
 
 /**
  * Left edge and width in % of the street, on phones and on wide screens. No phone position hides the
- * item there. `sink` is how far the drawing drops so that its base meets the horizon.
+ * item there. `sink` is how far the drawing drops so that its base meets the ground.
  */
-const street: { slug: string; phone?: [number, number]; wide: [number, number]; sink: number }[] = [
-  { slug: "masala-unit", phone: [23, 44], wide: [42, 23], sink: 32 },
-  { slug: "tiffin-service", phone: [-3, 42], wide: [1, 18], sink: 10 },
-  { slug: "solar-service", wide: [17, 19], sink: 7 },
-  { slug: "goat-farming", wide: [34, 13], sink: 12 },
-  { slug: "agri-tourism", phone: [60, 44], wide: [62, 21], sink: 0 },
-  { slug: "drone-spraying", wide: [82, 18], sink: 0 },
+const street: {
+  slug: string;
+  phone?: [number, number];
+  wide: [number, number];
+  sink: number;
+  inks: Record<string, string>;
+}[] = [
+  {
+    slug: "masala-unit",
+    phone: [25, 38],
+    wide: [43.5, 20],
+    sink: 32,
+    inks: { "--a": chilli, "--b": white, "--c": haldi },
+  },
+  {
+    slug: "tiffin-service",
+    phone: [-1, 40],
+    wide: [1, 19],
+    sink: 10,
+    inks: { "--a": haldi, "--b": ink, "--c": ink },
+  },
+  {
+    slug: "solar-service",
+    wide: [19, 19],
+    sink: 7,
+    inks: { "--a": ink, "--b": white },
+  },
+  { slug: "goat-farming", wide: [35, 11], sink: 12, inks: { "--a": ink, "--b": white } },
+  {
+    slug: "agri-tourism",
+    phone: [59, 42],
+    wide: [61, 21],
+    sink: 0,
+    inks: { "--a": leaf, "--b": white },
+  },
+  {
+    slug: "drone-spraying",
+    wide: [82, 18],
+    sink: 0,
+    inks: { "--a": ink, "--b": white, "--crop": leaf },
+  },
 ];
 
 export function Landing({ locale }: { locale: Locale }) {
   const d = dict(locale);
   return (
-    <section id="home" className="tone-haldi overflow-hidden">
-      <div className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:pt-14">
-        <h1 className="text-[clamp(2.9rem,min(13.5vw,16.5svh),9.5rem)] lg:text-[clamp(2.9rem,min(10.5vw,16.5svh),9.5rem)]">
+    <section id="home" className="mx-auto max-w-7xl px-4 pt-10 sm:px-6 lg:pt-14">
+      <div className="grid gap-6 lg:grid-cols-[auto_minmax(0,26rem)] lg:items-end lg:justify-between lg:gap-12">
+        <h1 className="text-[clamp(2.9rem,13.2vw,6rem)] lg:text-[clamp(4.5rem,min(8.4vw,15svh),7.5rem)]">
           {d.landingTitle.map((line) => (
             <span key={line} className="block">
               {line}
             </span>
           ))}
         </h1>
-        <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center lg:gap-16">
-          <p className="max-w-[54ch] text-xl leading-relaxed">{d.landingIntro}</p>
-          <div className="flex flex-wrap gap-3 font-semibold">
-            <a
-              href="#finder"
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3.5 text-haldi hover:bg-white hover:text-ink"
-            >
+        <div className="lg:pb-4">
+          <p className="max-w-[54ch] text-lg leading-relaxed lg:text-xl lg:leading-relaxed">
+            {d.landingIntro}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            <Link href={pageHref(locale, "budget")} className="btn btn-dark">
               {d.landingCta}
-              <ArrowDown aria-hidden className="size-5" />
-            </a>
-            <a
-              href="#good"
-              className="rounded-full border-2 border-ink px-6 py-3 hover:bg-ink hover:text-haldi"
-            >
-              {d.landingSecond}
-            </a>
+              <ArrowRight aria-hidden className="size-[1.125rem]" />
+            </Link>
+            <Link href={pageHref(locale, "ideas")} className="btn btn-ghost">
+              {d.allIdeas}
+            </Link>
           </div>
         </div>
       </div>
-      <div className="relative mx-auto mt-8 aspect-[390/165] max-w-[100rem] overflow-hidden md:mt-6 md:aspect-[1600/290]">
-        {street.map(({ slug, phone, wide, sink }, i) => (
-          <Link
-            key={slug}
-            href={`/${locale}/ideas/${slug}`}
-            aria-label={ideas.find((x) => x.slug === slug)?.title[locale]}
-            className={`scene-item transition-[translate] duration-300 hover:-translate-y-2 ${phone ? "" : "hidden md:block"}`}
-            style={
-              {
-                "--x": `${phone?.[0]}%`,
-                "--w": `${phone?.[1]}%`,
-                "--x-lg": `${wide[0]}%`,
-                "--w-lg": `${wide[1]}%`,
-                "--sink": `${sink}%`,
-                "--delay": `${i * 90}ms`,
-              } as CSSProperties
-            }
-          >
-            <Art slug={slug} />
-          </Link>
-        ))}
+      <div className="tone-sky relative mt-8 aspect-[358/175] overflow-hidden rounded-tile md:aspect-[1232/270] lg:mt-10">
+        <div className="absolute inset-x-0 top-0 bottom-[8%] overflow-hidden">
+          {street.map(({ slug, phone, wide, sink, inks }, i) => (
+            <Link
+              key={slug}
+              href={`/${locale}/ideas/${slug}`}
+              aria-label={ideas.find((x) => x.slug === slug)?.title[locale]}
+              className={`scene-item transition-[translate] duration-300 hover:-translate-y-2 ${phone ? "" : "hidden md:block"}`}
+              style={
+                {
+                  ...inks,
+                  "--x": `${phone?.[0]}%`,
+                  "--w": `${phone?.[1]}%`,
+                  "--x-lg": `${wide[0]}%`,
+                  "--w-lg": `${wide[1]}%`,
+                  "--sink": `${sink}%`,
+                  "--delay": `${i * 90}ms`,
+                } as CSSProperties
+              }
+            >
+              <Art slug={slug} />
+            </Link>
+          ))}
+        </div>
+        <div className="absolute inset-x-0 bottom-0 h-[8.4%] bg-leaf" />
       </div>
     </section>
   );

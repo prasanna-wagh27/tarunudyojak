@@ -37,6 +37,13 @@
 @theme {
   --color-ink: #120000;
   --color-haldi: #ffd014;
+  /* Supporting colours. Leaf marks farm ideas, sky marks services, chilli marks losses and risks. */
+  --color-leaf: #0d6b3f;
+  --color-sky: #cfe7fa;
+  --color-chilli: #d93a1f;
+  --color-line: #e4dfde;
+  --radius-btn: 6px;
+  --radius-tile: 12px;
   --font-sans: "Digits", "Hind", system-ui, sans-serif;
   --font-display: "Anek", "Hind", system-ui, sans-serif;
 }
@@ -48,7 +55,7 @@
     -webkit-text-size-adjust: 100%;
   }
   body {
-    @apply bg-haldi font-sans text-ink antialiased;
+    @apply bg-white font-sans text-ink antialiased;
     font-size: 1.125rem;
     line-height: 1.65;
   }
@@ -81,7 +88,7 @@
   }
 }
 
-/* The three inks every illustration is drawn with. */
+/* The inks every illustration is drawn with: --a main, --b highlight, --c ground, --d optional accent. */
 .tone-ink {
   --a: var(--color-haldi);
   --b: #fff;
@@ -89,19 +96,48 @@
   background: var(--color-ink);
   color: #fff;
 }
-.tone-white {
-  --a: var(--color-ink);
-  --b: var(--color-haldi);
-  --c: #fff;
-  background: #fff;
-  color: var(--color-ink);
-}
 .tone-haldi {
   --a: var(--color-ink);
   --b: #fff;
   --c: var(--color-haldi);
+  --d: var(--color-leaf);
   background: var(--color-haldi);
   color: var(--color-ink);
+}
+.tone-leaf {
+  --a: var(--color-haldi);
+  --b: #fff;
+  --c: var(--color-leaf);
+  background: var(--color-leaf);
+  color: #fff;
+}
+.tone-sky {
+  --a: var(--color-ink);
+  --b: #fff;
+  --c: var(--color-sky);
+  --d: var(--color-chilli);
+  --sun: var(--color-haldi);
+  background: var(--color-sky);
+  color: var(--color-ink);
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-btn border px-[1.125rem] py-1.5 text-base leading-snug font-semibold transition-colors;
+  }
+  .btn-dark {
+    @apply border-transparent bg-ink text-white hover:bg-haldi hover:text-ink;
+  }
+  .btn-ghost {
+    @apply border-line bg-white text-ink hover:border-ink;
+  }
+  /* The small square arrow in a tile's corner. */
+  .chip {
+    @apply grid size-9 shrink-0 place-items-center rounded-btn border border-ink/10 bg-ink/5 transition-colors;
+  }
+  a:hover .chip {
+    @apply bg-ink text-white;
+  }
 }
 
 /* Range input: a thick bar you can grab with a thumb. */
@@ -193,7 +229,7 @@
 }
 a:hover .card-art,
 a:focus-visible .card-art {
-  transform: scale(1.05) rotate(-1.5deg);
+  transform: scale(1.05);
 }
 
 ::view-transition-group(*) {

@@ -4,19 +4,25 @@ import type { Idea, Locale } from "@tarunudyojak/shared";
 import { ArrowUpRight, Play, X } from "lucide-react";
 import { useRef, useState } from "react";
 import { dict } from "@/lib/i18n";
+import { categoryTone } from "@/lib/tones";
 import { Art } from "./art";
 
 /** YouTube loads only after a tap, which keeps the page light on mobile data. */
-export function Videos({ idea, locale }: { idea: Pick<Idea, "slug" | "videos">; locale: Locale }) {
+export function Videos({
+  idea,
+  locale,
+}: {
+  idea: Pick<Idea, "slug" | "category" | "videos">;
+  locale: Locale;
+}) {
   const d = dict(locale);
+  const tone = categoryTone[idea.category];
   const [playing, setPlaying] = useState<string | null>(null);
   return (
     <div className="grid gap-5 sm:grid-cols-2">
-      {idea.videos.map((v, i) => (
+      {idea.videos.map((v) => (
         <figure key={v.youtubeId}>
-          <div
-            className={`${i % 2 ? "tone-haldi" : "tone-ink"} relative aspect-video overflow-hidden rounded-2xl`}
-          >
+          <div className={`${tone} relative aspect-video overflow-hidden rounded-tile`}>
             {playing === v.youtubeId ? (
               <iframe
                 className="absolute inset-0 size-full"
@@ -34,7 +40,7 @@ export function Videos({ idea, locale }: { idea: Pick<Idea, "slug" | "videos">; 
               >
                 <Art slug={idea.slug} className="absolute top-[8%] right-0 h-[84%] w-3/5" />
                 <span
-                  className={`absolute bottom-4 left-4 grid size-16 place-items-center rounded-full transition-transform group-hover:scale-110 ${i % 2 ? "bg-ink text-haldi" : "bg-haldi text-ink"}`}
+                  className={`absolute bottom-4 left-4 grid size-14 place-items-center rounded-btn transition-transform group-hover:scale-110 bg-ink text-white`}
                 >
                   <Play aria-hidden className="ml-1 size-7 fill-current" />
                 </span>
@@ -74,7 +80,7 @@ export function Photos({ photos, locale }: { photos: Idea["photos"]; locale: Loc
             <button
               type="button"
               aria-label={`${d.openPhoto}: ${p.caption[locale]}`}
-              className="block size-full overflow-hidden rounded-2xl"
+              className="block size-full overflow-hidden rounded-tile"
               onClick={() => {
                 setOpen(i);
                 dialog.current?.showModal();
@@ -105,7 +111,7 @@ export function Photos({ photos, locale }: { photos: Idea["photos"]; locale: Loc
               width={current.width}
               height={current.height}
               alt={current.caption[locale]}
-              className="max-h-[80dvh] w-auto rounded-2xl object-contain"
+              className="max-h-[80dvh] w-auto rounded-tile object-contain"
             />
             <figcaption className="mt-3 flex items-center justify-between gap-4">
               {current.caption[locale]}
@@ -113,7 +119,7 @@ export function Photos({ photos, locale }: { photos: Idea["photos"]; locale: Loc
                 type="button"
                 onClick={() => dialog.current?.close()}
                 aria-label={d.close}
-                className="rounded-full bg-haldi p-2.5 text-ink"
+                className="rounded-btn bg-haldi p-2.5 text-ink"
               >
                 <X aria-hidden />
               </button>

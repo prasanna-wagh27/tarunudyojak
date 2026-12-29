@@ -1,0 +1,37 @@
+import { digits } from "@tarunudyojak/shared";
+import { notFound } from "next/navigation";
+import { DocumentList } from "@/components/document-list";
+import { PageHead } from "@/components/page-head";
+import { dict, isLocale } from "@/lib/i18n";
+import { pageMetadata } from "@/lib/metadata";
+
+type Props = { params: Promise<{ lang: string }> };
+export const generateMetadata = ({ params }: Props) => pageMetadata(params, "prepare");
+
+export default async function PreparePage({ params }: Props) {
+  const { lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const d = dict(lang);
+  return (
+    <div className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
+      <PageHead title={d.checklistTitle} intro={d.prepareIntro} />
+      <ol className="grid gap-3 md:grid-cols-2">
+        {d.checklist.map(([title, body], i) => (
+          <li key={title} className="flex gap-5 rounded-tile border border-line p-6 sm:p-8">
+            <span
+              aria-hidden
+              className="display grid size-14 shrink-0 place-items-center rounded-btn bg-haldi pt-1 text-3xl"
+            >
+              {digits(String(i + 1), lang)}
+            </span>
+            <div>
+              <h2 className="pt-1 text-2xl">{title}</h2>
+              <p className="mt-1.5 max-w-[46ch]">{body}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <DocumentList locale={lang} />
+    </div>
+  );
+}

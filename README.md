@@ -2,7 +2,11 @@
 
 Bilingual (Marathi and English) business ideas for young people in Maharashtra. Made for **tarunudyojak.in**.
 
-- `/mr` and `/en`: home page. A budget slider picks the ideas that fit and lays them out as a bento grid.
+- `/mr` and `/en`: home page. Hero, good ideas, and ways into the pages below.
+- `/mr/ideas`: every idea, with a filter by type.
+- `/mr/budget`: a slider picks the ideas that fit your money. `?amount=100000` preselects an amount.
+- `/mr/schemes`: government schemes and the ideas each one suits.
+- `/mr/prepare`: what to do before investing, and a tickable list of papers for the bank.
 - `/mr/ideas/<slug>`: full details, videos, photos, costs, earnings calculator, licences, schemes and downloads.
 
 ## Run it

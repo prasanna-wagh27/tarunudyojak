@@ -14,10 +14,10 @@ export default function NotFound() {
             {dict("en").notFound}
           </p>
           <p className="flex flex-wrap gap-4 font-semibold">
-            <a className="rounded-full bg-ink px-6 py-2.5 text-haldi" href="/mr">
+            <a className="btn btn-dark" href="/mr/ideas">
               {dict("mr").back}
             </a>
-            <a lang="en" className="rounded-full bg-ink px-6 py-2.5 text-haldi" href="/en">
+            <a lang="en" className="btn btn-dark" href="/en/ideas">
               {dict("en").back}
             </a>
           </p>

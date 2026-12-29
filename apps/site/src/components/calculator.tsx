@@ -23,7 +23,7 @@ export function Calculator({ earnings: e, locale }: { earnings: Idea["earnings"]
   const count = (n: number) => digits(groupIndian(n), locale);
 
   return (
-    <div className="tone-ink grid gap-8 rounded-3xl p-6 sm:p-8 md:grid-cols-[1.2fr_1fr] md:gap-10">
+    <div className="tone-ink grid gap-8 rounded-tile p-6 sm:p-8 md:grid-cols-[1.2fr_1fr] md:gap-10">
       <div className="space-y-4">
         <Slider
           label={e.unit[locale]}

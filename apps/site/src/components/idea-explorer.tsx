@@ -1,7 +1,7 @@
 "use client";
 
 import { bento, digits, type Locale, rupeesShort } from "@tarunudyojak/shared";
-import { type CSSProperties, useState } from "react";
+import { type CSSProperties, useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import { budgets, defaultBudgetIndex } from "@/lib/budgets";
 import { dict } from "@/lib/i18n";
@@ -11,6 +11,13 @@ export function IdeaExplorer({ ideas, locale }: { ideas: CardIdea[]; locale: Loc
   const d = dict(locale);
   const [index, setIndex] = useState(defaultBudgetIndex);
   const budget = budgets[index] ?? 0;
+
+  // The home page links here with an amount already chosen: /budget?amount=100000
+  useEffect(() => {
+    const chosen = budgets.indexOf(Number(new URLSearchParams(window.location.search).get("amount")));
+    if (chosen >= 0) setIndex(chosen);
+  }, []);
+
   // The most ambitious idea you can afford leads the grid.
   const fits = ideas.filter((i) => i.cost <= budget).reverse();
   const more = ideas.filter((i) => i.cost > budget);
@@ -25,17 +32,17 @@ export function IdeaExplorer({ ideas, locale }: { ideas: CardIdea[]; locale: Loc
 
   return (
     <>
-      <section id="finder" className="mx-auto max-w-7xl px-4 pt-16 pb-10 sm:px-6 lg:pt-24 lg:pb-14">
-        <h2 className="text-[clamp(2.75rem,7.4vw,7rem)]">
+      <section className="mx-auto max-w-7xl px-4 pt-10 pb-10 sm:px-6 lg:pt-16 lg:pb-14">
+        <h1 className="text-[clamp(2.75rem,7.4vw,7rem)]">
           <span className="block">
             {d.heroBefore}{" "}
-            <span className="inline-block rounded-[0.18em] bg-ink px-[0.18em] pt-[0.27em] pb-[0.03em] leading-none whitespace-nowrap text-haldi">
+            <span className="inline-block rounded-[0.12em] bg-haldi px-[0.18em] pt-[0.27em] pb-[0.03em] leading-none whitespace-nowrap">
               {rupeesShort(budget, locale)}
             </span>{" "}
             {d.heroAfter}
           </span>
           <span className="block">{d.heroQuestion}</span>
-        </h2>
+        </h1>
         <div className="mt-8 grid gap-6 lg:grid-cols-[1.4fr_1fr] lg:items-center lg:gap-16">
           <div>
             <label htmlFor="budget" className="font-semibold">
@@ -62,39 +69,23 @@ export function IdeaExplorer({ ideas, locale }: { ideas: CardIdea[]; locale: Loc
         </div>
       </section>
 
-      <section id="ideas" className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
-        <h3 aria-live="polite" className="mb-4 text-2xl">
+      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
+        <h2 aria-live="polite" className="mb-4 text-2xl">
           {d.fits(digits(String(fits.length), locale))}
-        </h3>
+        </h2>
         <div className={`${grid} lg:auto-rows-[minmax(20rem,auto)]`}>
           {bento(fits.length).map((tile, i) => {
             const idea = fits[i];
-            return idea ? (
-              <IdeaCard
-                key={idea.slug}
-                idea={idea}
-                locale={locale}
-                tile={tile}
-                tone={i % 3 === 0 ? "ink" : "white"}
-              />
-            ) : null;
+            return idea ? <IdeaCard key={idea.slug} idea={idea} locale={locale} tile={tile} /> : null;
           })}
         </div>
         {more.length > 0 && (
           <>
-            <h3 className="mt-12 mb-4 text-2xl">{d.needsMore}</h3>
+            <h2 className="mt-12 mb-4 text-2xl">{d.needsMore}</h2>
             <div className={grid}>
               {bento(more.length).map((tile, i) => {
                 const idea = more[i];
-                return idea ? (
-                  <IdeaCard
-                    key={idea.slug}
-                    idea={idea}
-                    locale={locale}
-                    tile={tile}
-                    tone={i % 3 === 0 ? "white" : "ink"}
-                  />
-                ) : null;
+                return idea ? <IdeaCard key={idea.slug} idea={idea} locale={locale} tile={tile} /> : null;
               })}
             </div>
           </>
