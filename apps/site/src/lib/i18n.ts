@@ -19,8 +19,8 @@ const mr = {
   landingTitle: ["आपल्या गावात,", "आपला उद्योग."],
   landingIntro:
     "महाराष्ट्रातल्या तरुणांसाठी व्यवसाय कल्पना. खर्च किती, कमाई किती, परवाने कोणते आणि सुरुवात कशी, सगळं मराठीत.",
-  landingCta: "माझ्या बजेटमध्ये काय बसतं?",
-  landingSecond: "चांगल्या कल्पना बघा",
+  landingCta: "बजेट निवडा",
+  landingSecond: "सगळ्या कल्पना",
   goodTitle: "सुरुवातीला चांगल्या कल्पना",
   allIdeas: "सगळ्या कल्पना बघा",
   ideasTitle: "व्यवसाय कल्पना",
@@ -139,8 +139,8 @@ const en: Dict = {
   landingTitle: ["Your own business,", "in your own town."],
   landingIntro:
     "Business ideas for young people in Maharashtra. What each one costs, what it can earn, which licences you need and how to begin.",
-  landingCta: "What fits my budget?",
-  landingSecond: "See good ideas",
+  landingCta: "Set my budget",
+  landingSecond: "See all ideas",
   goodTitle: "Good ideas to begin with",
   allIdeas: "See all ideas",
   ideasTitle: "Business ideas",

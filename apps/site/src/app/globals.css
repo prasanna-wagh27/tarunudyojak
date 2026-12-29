@@ -1,34 +1,63 @@
 @import "tailwindcss";
-@import "@fontsource/hind/400.css";
-@import "@fontsource/hind/600.css";
-
-/* Anek Devanagari, cut to the one display style used here (weight 750, width 88). */
+/*
+ * Hind and Anek Devanagari, in /public/fonts. Both ship with more room below the letters than above,
+ * which makes text sit high in buttons and labels. These copies share one set of vertical metrics,
+ * centred on the letters. Anek is cut to the one display style used here (weight 750, width 88).
+ */
 @font-face {
   font-family: "Anek";
-  src: url("../fonts/anek-devanagari.woff2") format("woff2");
+  src: url("/fonts/anek-devanagari.v2.woff2") format("woff2");
   font-display: swap;
   font-weight: 750;
   unicode-range: U+900-97F, U+200B-200D, U+20B9, U+25CC, U+A8FB;
 }
 @font-face {
   font-family: "Anek";
-  src: url("../fonts/anek-latin.woff2") format("woff2");
+  src: url("/fonts/anek-latin.v2.woff2") format("woff2");
   font-display: swap;
   font-weight: 750;
   unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2026, U+2212;
 }
+@font-face {
+  font-family: "Hind";
+  src: url("/fonts/hind-devanagari-400.v2.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  unicode-range: U+900-965, U+970-97F, U+200B-200D, U+20B9, U+25CC;
+}
+@font-face {
+  font-family: "Hind";
+  src: url("/fonts/hind-latin-400.v2.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 400;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2212;
+}
+@font-face {
+  font-family: "Hind";
+  src: url("/fonts/hind-devanagari-600.v2.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 600;
+  unicode-range: U+900-965, U+970-97F, U+200B-200D, U+20B9, U+25CC;
+}
+@font-face {
+  font-family: "Hind";
+  src: url("/fonts/hind-latin-600.v2.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 600;
+  unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026, U+2212;
+}
 
 /* Hind draws Devanagari digits with Latin shapes. These ten glyphs come from Anek instead. */
 @font-face {
-  font-family: "Digits";
-  src: url("../fonts/digits-400.woff2") format("woff2");
+  font-family: "Hind";
+  src: url("/fonts/digits-400.v2.woff2") format("woff2");
   font-display: swap;
   font-weight: 400;
   unicode-range: U+966-96F;
 }
 @font-face {
-  font-family: "Digits";
-  src: url("../fonts/digits-600.woff2") format("woff2");
+  font-family: "Hind";
+  src: url("/fonts/digits-600.v2.woff2") format("woff2");
   font-display: swap;
   font-weight: 600;
   unicode-range: U+966-96F;
@@ -41,10 +70,10 @@
   --color-leaf: #0d6b3f;
   --color-sky: #cfe7fa;
   --color-chilli: #d93a1f;
-  --color-line: #e4dfde;
+  --color-line: #e2dcda;
   --radius-btn: 6px;
   --radius-tile: 12px;
-  --font-sans: "Digits", "Hind", system-ui, sans-serif;
+  --font-sans: "Hind", system-ui, sans-serif;
   --font-display: "Anek", "Hind", system-ui, sans-serif;
 }
 
@@ -53,11 +82,12 @@
     scroll-behavior: smooth;
     scroll-padding-top: 4rem;
     -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
   }
   body {
     @apply bg-white font-sans text-ink antialiased;
     font-size: 1.125rem;
-    line-height: 1.65;
+    line-height: 1.6;
   }
   h1,
   h2,
@@ -65,12 +95,12 @@
   .display {
     font-family: var(--font-display);
     font-weight: 750;
-    line-height: 1.12;
+    line-height: 1.06;
     text-wrap: balance;
   }
   /* Matras above and below the line need more room than Latin capitals. */
   html[lang="mr"] :is(h1, h2, h3, .display) {
-    line-height: 1.24;
+    line-height: 1.18;
   }
   p {
     text-wrap: pretty;
@@ -123,20 +153,36 @@
 
 @layer components {
   .btn {
-    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-btn border px-[1.125rem] py-1.5 text-base leading-snug font-semibold transition-colors;
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-btn border px-[1.125rem] text-base leading-none font-semibold whitespace-nowrap transition-colors duration-150;
+  }
+  .btn svg {
+    @apply size-[1.125rem] shrink-0;
+    stroke-width: 2.25;
   }
   .btn-dark {
-    @apply border-transparent bg-ink text-white hover:bg-haldi hover:text-ink;
+    @apply border-ink bg-ink text-white hover:bg-[#3a2020] active:bg-[#3a2020];
   }
   .btn-ghost {
-    @apply border-line bg-white text-ink hover:border-ink;
+    @apply border-[#cfc6c4] bg-white text-ink hover:border-ink active:bg-ink/5;
   }
-  /* The small square arrow in a tile's corner. */
-  .chip {
-    @apply grid size-9 shrink-0 place-items-center rounded-btn border border-ink/10 bg-ink/5 transition-colors;
+  .tick {
+    appearance: none;
+    @apply size-6 shrink-0 rounded-[5px] border-2 border-white/70 bg-center bg-no-repeat transition-colors;
   }
-  a:hover .chip {
-    @apply bg-ink text-white;
+  .tick:checked {
+    @apply border-haldi bg-haldi;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23120000' stroke-width='2.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 8.5l3.5 3.5L13 4.5'/%3E%3C/svg%3E");
+  }
+  /* A card you can press. */
+  .tile {
+    @apply rounded-tile border border-line bg-white transition-colors duration-150 hover:border-ink active:bg-ink/[0.03];
+  }
+  /* The arrow in a card's corner: it leans the way it points. */
+  .go {
+    @apply size-6 shrink-0 transition-transform duration-200;
+  }
+  a:hover .go {
+    transform: translate(2px, -2px);
   }
 }
 
@@ -153,37 +199,37 @@
   cursor: grabbing;
 }
 .range::-webkit-slider-runnable-track {
-  height: 0.75rem;
+  height: 0.5rem;
   border-radius: 99px;
   background:
     linear-gradient(currentColor, currentColor) 0 / var(--fill, 50%) 100% no-repeat,
     color-mix(in srgb, currentColor 22%, transparent);
 }
 .range::-moz-range-track {
-  height: 0.75rem;
+  height: 0.5rem;
   border-radius: 99px;
   background: color-mix(in srgb, currentColor 22%, transparent);
 }
 .range::-moz-range-progress {
-  height: 0.75rem;
+  height: 0.5rem;
   border-radius: 99px;
   background: currentColor;
 }
 .range::-webkit-slider-thumb {
   appearance: none;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-top: -0.875rem;
+  width: 2rem;
+  height: 2rem;
+  margin-top: -0.75rem;
   border-radius: 99px;
-  border: 0.5rem solid currentColor;
+  border: 0.4375rem solid currentColor;
   background: var(--thumb, #fff);
 }
 .range::-moz-range-thumb {
   box-sizing: border-box;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2rem;
+  height: 2rem;
   border-radius: 99px;
-  border: 0.5rem solid currentColor;
+  border: 0.4375rem solid currentColor;
   background: var(--thumb, #fff);
 }
 
@@ -199,28 +245,15 @@
   outline-offset: 3px;
 }
 
-/* The landing street: every item stands on the horizon and rises into place once. */
-.scene-item {
-  position: absolute;
-  bottom: 0;
-  left: var(--x);
-  width: var(--w);
-  translate: 0 var(--sink);
-}
+/* The landing street: everything stands on one ground line and rises into place once. */
 .scene-item svg {
   display: block;
   width: 100%;
-  animation: rise 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) var(--delay) backwards;
+  animation: rise 0.8s cubic-bezier(0.2, 0.9, 0.25, 1) var(--delay) backwards;
 }
 @keyframes rise {
   from {
     transform: translateY(110%);
-  }
-}
-@media (min-width: 48rem) {
-  .scene-item {
-    left: var(--x-lg);
-    width: var(--w-lg);
   }
 }
 
@@ -229,7 +262,7 @@
 }
 a:hover .card-art,
 a:focus-visible .card-art {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 ::view-transition-group(*) {
@@ -245,7 +278,9 @@ a:focus-visible .card-art {
     animation: none;
   }
   .card-art,
-  a:hover .card-art {
+  a:hover .card-art,
+  .go,
+  a:hover .go {
     transition: none;
     transform: none;
   }

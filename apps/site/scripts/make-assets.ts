@@ -25,10 +25,10 @@ const hind = "node_modules/@fontsource/hind/files/hind";
 const deva = "U+900-965,U+970-97F,U+200B-200D,U+20B9,U+25CC";
 const latin = "U+20-7E,U+A0-FF,U+2013-2014,U+2018-201D,U+2026,U+2212";
 const fonts = [
-  face("Anek", 700, "src/fonts/anek-devanagari.woff2", "U+900-97F,U+200B-200D,U+20B9"),
-  face("Anek", 700, "src/fonts/anek-latin.woff2", latin),
+  face("Anek", 700, "public/fonts/anek-devanagari.v2.woff2", "U+900-97F,U+200B-200D,U+20B9"),
+  face("Anek", 700, "public/fonts/anek-latin.v2.woff2", latin),
   ...[400, 600].flatMap((w) => [
-    face("Hind", w, `src/fonts/digits-${w}.woff2`, "U+966-96F"),
+    face("Hind", w, `public/fonts/digits-${w}.v2.woff2`, "U+966-96F"),
     face("Hind", w, `${hind}-devanagari-${w}-normal.woff2`, deva),
     face("Hind", w, `${hind}-latin-${w}-normal.woff2`, latin),
   ]),

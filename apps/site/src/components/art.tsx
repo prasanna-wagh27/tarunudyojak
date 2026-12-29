@@ -211,34 +211,39 @@ const drawings: Record<string, ReactNode> = {
   ),
   "agri-tourism": (
     <>
-      <circle cx="92" cy="84" r="46" fill={sun} />
-      <path d="M0 214q70-92 150-34 86-96 250 18v102H0z" fill={a} />
-      <path d="M0 262q110-46 400-8v46H0z" fill={c} />
-      <path d="M0 274q110-46 400-8" {...line(b, 7)} />
-      <path d="M172 162h152v98H172z" fill={b} />
-      <path d="M194 96h108l50 72H144z" fill={d} stroke={c} strokeWidth="6" strokeLinejoin="round" />
-      <path d="M170 142h156M188 118h120M220 98l-14 68M248 98v68M276 98l14 68" {...line(c, 4)} />
-      <path d="M232 260v-52q0-16 16-16t16 16v52z" fill={a} />
-      <path d="M188 196h28v26h-28zM280 196h28v26h-28z" fill={a} />
-      <path d="M144 262h208" {...line(a, 9)} />
-      <g>
-        <circle cx="86" cy="238" r="42" fill={c} />
-        <circle cx="86" cy="238" r="40" {...line(b, 9)} />
-        <circle cx="86" cy="238" r="10" fill={b} />
-        <path d="M86 200v76M48 238h76M59 211l54 54M113 211l-54 54" {...line(b, 5)} />
-      </g>
-      <path d="M368 260V150" {...line(b, 9)} />
+      <circle cx="84" cy="80" r="44" fill={sun} />
+      <path d="M4 262Q62 128 138 178 226 88 372 262z" fill={a} />
+      <path d="M148 162h152v98H148z" fill={b} />
+      <path d="M170 96h108l50 72H120z" fill={d} stroke={c} strokeWidth="6" strokeLinejoin="round" />
+      <path d="M146 142h156M164 118h120M196 98l-14 68M224 98v68M252 98l14 68" {...line(c, 4)} />
+      <path d="M208 260v-52q0-16 16-16t16 16v52z" fill={a} />
+      <path d="M164 196h28v26h-28zM256 196h28v26h-28z" fill={a} />
+      <circle cx="78" cy="220" r="40" fill={c} />
+      <circle cx="78" cy="220" r="36" {...line(b, 8)} />
+      <circle cx="78" cy="220" r="9" fill={b} />
+      <path d="M78 186v68M44 220h68M54 196l48 48M102 196l-48 48" {...line(b, 5)} />
+      <path d="M352 260q6-50-2-98" {...line(b, 9)} />
       <path
-        d="M368 152q-36-26-54 4 30-2 54-4zM368 152q24-34 48-8-24 0-48 8zM368 152q-14-44-48-40 16 28 48 40zM368 152q6-46 36-46-8 32-36 46z"
+        d="M350 164q-30-22-46 6 26-6 46-6zM350 164q24-30 44-4-24-4-44 4zM350 164q-10-40-40-36 12 26 40 36zM350 164q6-42 34-40-8 30-34 40z"
         fill={b}
       />
+      <path d="M10 266h380" {...line(a, 12)} />
     </>
   ),
 };
 
-export function Art({ slug, className }: { slug: string; className?: string }) {
+/** `view` crops the drawing to part of its 400 by 300 canvas. */
+export function Art({
+  slug,
+  className,
+  view = "0 0 400 300",
+}: {
+  slug: string;
+  className?: string;
+  view?: string;
+}) {
   return (
-    <svg viewBox="0 0 400 300" className={className} aria-hidden="true" focusable="false">
+    <svg viewBox={view} className={className} aria-hidden="true" focusable="false">
       {drawings[slug]}
     </svg>
   );

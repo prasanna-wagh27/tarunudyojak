@@ -31,10 +31,10 @@ export function DocumentList({ locale }: { locale: Locale }) {
 
   const count = (n: number) => digits(String(n), locale);
   return (
-    <section className="tone-leaf mt-3 grid gap-8 rounded-tile p-6 sm:p-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+    <section className="tone-leaf mt-3 grid gap-6 rounded-tile p-5 sm:p-10 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
       <div>
-        <h2 className="text-4xl lg:text-5xl">{d.docsTitle}</h2>
-        <p className="mt-4 max-w-[44ch]">{d.docsIntro}</p>
+        <h2 className="text-[2rem] lg:text-5xl">{d.docsTitle}</h2>
+        <p className="mt-3 max-w-[44ch]">{d.docsIntro}</p>
         <p aria-live="polite" className="display mt-6 text-3xl text-haldi">
           {d.docsDone(count(ready.length), count(d.docs.length))}
         </p>
@@ -47,7 +47,7 @@ export function DocumentList({ locale }: { locale: Locale }) {
                 type="checkbox"
                 checked={ready.includes(i)}
                 onChange={() => toggle(i)}
-                className="size-6 shrink-0 accent-haldi"
+                className="tick"
               />
               {doc}
             </label>

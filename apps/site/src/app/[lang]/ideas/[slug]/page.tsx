@@ -64,7 +64,7 @@ export default async function IdeaPage({ params }: Props) {
     [
       "overview",
       d.overview,
-      <div key="o" className="max-w-[62ch] space-y-4 text-xl leading-relaxed">
+      <div key="o" className="max-w-[62ch] space-y-4 lg:text-xl lg:leading-relaxed">
         {idea.overview.map((p) => (
           <p key={p.en}>{p[lang]}</p>
         ))}
@@ -133,12 +133,12 @@ export default async function IdeaPage({ params }: Props) {
           <li key={s.title.en} className="flex gap-5">
             <span
               aria-hidden
-              className="display grid size-12 shrink-0 place-items-center rounded-btn bg-haldi pt-1 text-2xl"
+              className="display grid size-11 shrink-0 place-items-center rounded-btn bg-haldi text-2xl"
             >
               {digits(String(i + 1), lang)}
             </span>
             <div>
-              <h3 className="pt-1.5 text-2xl">{s.title[lang]}</h3>
+              <h3 className="flex min-h-11 items-center text-2xl">{s.title[lang]}</h3>
               <p className="mt-1 max-w-[58ch]">{digits(s.body[lang], lang)}</p>
             </div>
           </li>
@@ -203,8 +203,8 @@ export default async function IdeaPage({ params }: Props) {
         </Link>
         <div className="grid items-center gap-6 md:grid-cols-[1.15fr_1fr]">
           <div>
-            <h1 className="mt-2 text-[clamp(2.75rem,7.5vw,6rem)]">{idea.title[lang]}</h1>
-            <p className="mt-4 max-w-[44ch] text-xl leading-relaxed">{idea.tagline[lang]}</p>
+            <h1 className="mt-2 text-[clamp(2.6rem,7vw,5.5rem)]">{idea.title[lang]}</h1>
+            <p className="mt-3 max-w-[44ch] lg:text-xl lg:leading-relaxed">{idea.tagline[lang]}</p>
           </div>
           <div
             className={`${categoryTone[idea.category]} order-first rounded-tile p-6 md:order-none md:p-10`}
@@ -218,7 +218,7 @@ export default async function IdeaPage({ params }: Props) {
         <dl className="mx-auto grid max-w-7xl grid-cols-2 gap-x-6 gap-y-6 px-4 py-8 sm:px-6 lg:grid-cols-4">
           {facts.map(([k, v]) => (
             <div key={k}>
-              <dt className="text-base">{k}</dt>
+              <dt className="mb-0.5 text-base">{k}</dt>
               <dd className="display text-2xl lg:text-3xl">{digits(v ?? "", lang)}</dd>
             </div>
           ))}
@@ -281,7 +281,7 @@ function Points({
       {items.map((p) => (
         <li
           key={p.en}
-          className={`relative pl-8 before:absolute before:top-[0.45em] before:left-0 before:size-3 before:rounded-[3px] ${mark}`}
+          className={`relative pl-8 before:absolute before:top-[0.8em] before:left-0 before:-translate-y-1/2 before:size-3 before:rounded-[3px] ${mark}`}
         >
           {digits(p[lang], lang)}
         </li>
@@ -292,12 +292,8 @@ function Points({
 
 function FileLink({ href, title, note }: { href: string; title: string; note?: string }) {
   return (
-    <a
-      href={href}
-      download
-      className="flex items-center gap-4 rounded-tile border border-line p-5 transition-colors hover:border-ink"
-    >
-      <span className="chip size-11 bg-haldi">
+    <a href={href} download className="tile flex items-center gap-4 p-5">
+      <span className="grid size-11 shrink-0 place-items-center rounded-btn bg-haldi">
         <Download aria-hidden className="size-5" />
       </span>
       <span className="leading-snug">
@@ -316,7 +312,7 @@ function ShareLink({ label, text }: { label: string; text: string }) {
       rel="noreferrer"
       className="btn btn-dark mt-8"
     >
-      <Share2 aria-hidden className="size-5" />
+      <Share2 aria-hidden />
       {label}
     </a>
   );

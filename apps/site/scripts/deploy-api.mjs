@@ -39,7 +39,7 @@ export default {
       status: found ? 200 : 404,
       headers: {
         "content-type": types[key.split(".").pop()] ?? "application/octet-stream",
-        "cache-control": key.startsWith("/_next/static/") ? "public, max-age=31536000, immutable" : "public, max-age=0, must-revalidate",
+        "cache-control": /^\\/(_next\\/static|fonts)\\//.test(key) ? "public, max-age=31536000, immutable" : "public, max-age=0, must-revalidate",
         "x-content-type-options": "nosniff",
         "referrer-policy": "strict-origin-when-cross-origin",
         "x-frame-options": "DENY",

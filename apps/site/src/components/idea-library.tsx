@@ -34,7 +34,7 @@ export function IdeaLibrary({ ideas, locale }: { ideas: CardIdea[]; locale: Loca
           </button>
         ))}
       </fieldset>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:auto-rows-[minmax(21rem,auto)] lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:auto-rows-[minmax(20rem,auto)] lg:grid-cols-4">
         {shown.map((idea, i) => (
           <IdeaCard key={idea.slug} idea={idea} locale={locale} tile={tiles[i] ?? "small"} />
         ))}

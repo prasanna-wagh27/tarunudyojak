@@ -39,6 +39,21 @@ export default async function Layout({ children, params }: Props) {
   if (!isLocale(lang)) notFound();
   return (
     <html lang={lang}>
+      <head>
+        {[
+          lang === "mr" ? "anek-devanagari" : "anek-latin",
+          lang === "mr" ? "hind-devanagari-400" : "hind-latin-400",
+        ].map((font) => (
+          <link
+            key={font}
+            rel="preload"
+            as="font"
+            type="font/woff2"
+            href={`/fonts/${font}.v2.woff2`}
+            crossOrigin="anonymous"
+          />
+        ))}
+      </head>
       <body>
         <a
           href="#main"

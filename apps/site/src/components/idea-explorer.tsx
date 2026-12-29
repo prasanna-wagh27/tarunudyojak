@@ -32,11 +32,11 @@ export function IdeaExplorer({ ideas, locale }: { ideas: CardIdea[]; locale: Loc
 
   return (
     <>
-      <section className="mx-auto max-w-7xl px-4 pt-10 pb-10 sm:px-6 lg:pt-16 lg:pb-14">
+      <section className="mx-auto max-w-7xl px-4 pt-8 pb-8 sm:px-6 lg:pt-16 lg:pb-14">
         <h1 className="text-[clamp(2.75rem,7.4vw,7rem)]">
           <span className="block">
             {d.heroBefore}{" "}
-            <span className="inline-block rounded-[0.12em] bg-haldi px-[0.18em] pt-[0.27em] pb-[0.03em] leading-none whitespace-nowrap">
+            <span className="inline-block rounded-[0.12em] bg-haldi px-[0.16em] py-[0.03em] whitespace-nowrap">
               {rupeesShort(budget, locale)}
             </span>{" "}
             {d.heroAfter}
@@ -60,7 +60,7 @@ export function IdeaExplorer({ ideas, locale }: { ideas: CardIdea[]; locale: Loc
               onChange={(e) => change(Number(e.target.value))}
               style={{ "--fill": `${(index / (budgets.length - 1)) * 100}%` } as CSSProperties}
             />
-            <div aria-hidden className="flex justify-between text-base">
+            <div aria-hidden className="-mt-1 flex justify-between text-base">
               <span>{rupeesShort(budgets[0] ?? 0, locale)}</span>
               <span>{rupeesShort(budgets.at(-1) ?? 0, locale)}</span>
             </div>

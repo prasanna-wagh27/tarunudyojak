@@ -17,16 +17,16 @@ export default async function PreparePage({ params }: Props) {
       <PageHead title={d.checklistTitle} intro={d.prepareIntro} />
       <ol className="grid gap-3 md:grid-cols-2">
         {d.checklist.map(([title, body], i) => (
-          <li key={title} className="flex gap-5 rounded-tile border border-line p-6 sm:p-8">
+          <li key={title} className="flex gap-4 rounded-tile border border-line p-5 sm:gap-5 sm:p-8">
             <span
               aria-hidden
-              className="display grid size-14 shrink-0 place-items-center rounded-btn bg-haldi pt-1 text-3xl"
+              className="display grid size-11 shrink-0 place-items-center rounded-btn bg-haldi text-2xl"
             >
               {digits(String(i + 1), lang)}
             </span>
             <div>
-              <h2 className="pt-1 text-2xl">{title}</h2>
-              <p className="mt-1.5 max-w-[46ch]">{body}</p>
+              <h2 className="flex min-h-11 items-center text-2xl">{title}</h2>
+              <p className="mt-1 max-w-[46ch]">{body}</p>
             </div>
           </li>
         ))}

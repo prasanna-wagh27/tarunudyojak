@@ -18,20 +18,22 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <GoodIdeas locale={lang} />
 
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-24">
-        <div className="tone-haldi rounded-tile p-6 sm:p-10 lg:p-12">
-          <h2 className="text-4xl lg:text-6xl">{d.amountTitle}</h2>
-          <p className="mt-3 text-xl">{d.amountIntro}</p>
-          <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-7">
-            {budgets.map((amount) => (
-              <li key={amount} className="last:col-span-2 sm:last:col-span-1">
-                <Link
-                  href={`${pageHref(lang, "budget")}?amount=${amount}`}
-                  className="display flex min-h-16 items-center justify-center rounded-btn bg-white px-2 pt-1 text-center text-xl transition-colors hover:bg-ink hover:text-white"
-                >
-                  {rupeesShort(amount, lang)}
-                </Link>
-              </li>
-            ))}
+        <div className="tone-haldi rounded-tile p-5 sm:p-10 lg:p-12">
+          <h2 className="text-[2rem] lg:text-6xl">{d.amountTitle}</h2>
+          <p className="mt-2 lg:mt-4 lg:text-xl">{d.amountIntro}</p>
+          <ul className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-6">
+            {budgets
+              .filter((amount) => amount !== 150_000)
+              .map((amount) => (
+                <li key={amount}>
+                  <Link
+                    href={`${pageHref(lang, "budget")}?amount=${amount}`}
+                    className="display flex h-14 items-center justify-center rounded-btn bg-white text-xl transition-colors hover:bg-ink hover:text-white"
+                  >
+                    {rupeesShort(amount, lang)}
+                  </Link>
+                </li>
+              ))}
           </ul>
         </div>
         <div className="mt-3 grid gap-3 md:grid-cols-2">
@@ -44,12 +46,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
             <Link
               key={key}
               href={pageHref(lang, key)}
-              className="flex items-start justify-between gap-6 rounded-tile border border-line p-6 transition-colors hover:border-ink sm:p-8"
+              className="tile flex h-full items-center justify-between gap-6 p-5 sm:p-8"
             >
               <h2 className="max-w-[16em] text-2xl lg:text-3xl">{title}</h2>
-              <span className="chip">
-                <ArrowUpRight aria-hidden className="size-5" />
-              </span>
+              <ArrowUpRight aria-hidden className="go" />
             </Link>
           ))}
         </div>

@@ -55,11 +55,11 @@ From a Claude Code cloud session, use `CLOUDFLARE_ACCOUNT_ID=... pnpm --filter @
 
 Tier: Prototype / MVP. Type: SEO web, so Next.js App Router. There is no API, database or login, because the content is files in this repository.
 
-| Difference                                          | Why                                                        | Licence and exit path                                                                                 |
-| --------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Cloudflare Workers static assets instead of Pages   | Same network and price; where Cloudflare now puts new work | The build is a folder of plain HTML, so any host can serve it                                         |
-| Hind and Anek Devanagari fonts (OFL-1.1)            | Chosen by the client                                       | OFL allows use, bundling and modification. `src/fonts` holds cut-down copies of Anek with its licence |
-| `sharp` binaries (LGPL), `caniuse-lite` (CC-BY-4.0) | Installed by Next.js at build time                         | Not part of the published site                                                                        |
-| No Sentry or PostHog yet                            | They need accounts in the client's name                    | Add when the accounts exist                                                                           |
+| Difference                                          | Why                                                        | Licence and exit path                                                                                                      |
+| --------------------------------------------------- | ---------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Cloudflare Workers static assets instead of Pages   | Same network and price; where Cloudflare now puts new work | The build is a folder of plain HTML, so any host can serve it                                                              |
+| Hind and Anek Devanagari fonts (OFL-1.1)            | Chosen by the client                                       | OFL allows use, bundling and modification. `public/fonts` holds re-spaced copies (and a cut-down Anek) with their licences |
+| `sharp` binaries (LGPL), `caniuse-lite` (CC-BY-4.0) | Installed by Next.js at build time                         | Not part of the published site                                                                                             |
+| No Sentry or PostHog yet                            | They need accounts in the client's name                    | Add when the accounts exist                                                                                                |
 
 These need sign-off from the project lead: approver ______ date ______
