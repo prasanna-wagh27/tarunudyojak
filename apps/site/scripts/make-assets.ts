@@ -142,8 +142,8 @@ async function shoot(l: Locale, slug?: string) {
   // A share preview needs the title and drawing only, larger than on the page.
   await page.addStyleTag({
     content: slug
-      ? "nav,article>header>a{display:none!important}article>header{height:540px;padding:0 60px!important;display:grid;align-items:center}article>header p{font-size:30px!important}body>header{border:0!important}body>header>div{padding:20px 60px 0!important}"
-      : "nav,#home .btn{display:none!important}body>header{border:0!important}body>header>div{padding:14px 40px 0!important}#home{padding:14px 40px 0!important}#home h1{font-size:88px!important}.scene-item svg{animation:none!important}",
+      ? "nav,body>header .btn,article>header>a{display:none!important}article>header{height:540px;padding:0 60px!important;display:grid;align-items:center}article>header p{font-size:30px!important}body>header{border:0!important}body>header>div{padding:20px 60px 0!important}"
+      : "nav,body>header .btn,#home .btn{display:none!important}body>header{border:0!important}body>header>div{padding:14px 40px 0!important}#home{padding:14px 40px 0!important}#home h1{font-size:88px!important}.scene-item svg{animation:none!important}",
   });
   await page.screenshot({ path: join(pub, "og", `${slug ?? "home"}-${l}.png`) });
   await page.close();
