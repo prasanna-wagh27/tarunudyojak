@@ -1,5 +1,5 @@
 import { ebooks } from "@content/ebooks";
-import type { Locale } from "@tarunudyojak/shared";
+import { type Locale, rupees } from "@tarunudyojak/shared";
 import { ArrowUpRight } from "lucide-react";
 import Image from "next/image";
 import { dict } from "@/lib/i18n";
@@ -32,8 +32,9 @@ export function Ebooks({ locale }: { locale: Locale }) {
                 />
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="display block text-2xl lg:text-3xl">{b.title[locale]}</span>
-                  <span className="mt-2 mb-4 block text-base">{b.blurb[locale]}</span>
-                  <span className="btn btn-dark mt-auto w-full px-3 sm:w-fit sm:px-[1.125rem]">
+                  <span className="mt-2 block text-base">{b.blurb[locale]}</span>
+                  <span className="display mt-auto block pt-4 pb-3 text-2xl">{rupees(b.price, locale)}</span>
+                  <span className="btn btn-dark w-full px-3 sm:w-fit sm:px-[1.125rem]">
                     {d.buy}
                     <ArrowUpRight aria-hidden />
                   </span>

@@ -1,7 +1,7 @@
 "use client";
 
 import { ebooks } from "@content/ebooks";
-import type { Locale } from "@tarunudyojak/shared";
+import { type Locale, rupees } from "@tarunudyojak/shared";
 import { ArrowUpRight, X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
@@ -72,7 +72,7 @@ export function EbookPopup({ locale }: { locale: Locale }) {
                 className="h-32 w-full rounded-[4px] bg-ink/5 object-contain md:h-40"
               />
               <span className="btn btn-dark mt-2.5 h-10 w-full px-2">
-                {d.buy}
+                {d.buyFor(rupees(b.price, locale))}
                 <ArrowUpRight aria-hidden />
               </span>
             </a>
