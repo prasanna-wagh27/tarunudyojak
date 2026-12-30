@@ -5,6 +5,7 @@ import dairyBrand from "./ideas/dairy-brand";
 import droneSpraying from "./ideas/drone-spraying";
 import goatFarming from "./ideas/goat-farming";
 import masalaUnit from "./ideas/masala-unit";
+import momoBrand from "./ideas/momo-brand";
 import oysterMushroom from "./ideas/oyster-mushroom";
 import solarService from "./ideas/solar-service";
 import tiffinService from "./ideas/tiffin-service";
@@ -18,6 +19,7 @@ export const ideas = [
   dairyBrand,
   solarService,
   masalaUnit,
+  momoBrand,
   goatFarming,
   coldPressedOil,
   droneSpraying,

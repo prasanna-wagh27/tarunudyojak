@@ -74,6 +74,25 @@ const drawings: Record<string, ReactNode> = {
       <path d="M296 248h12M352 262h12M326 198h12" {...line(a, 5)} />
     </>
   ),
+  "momo-brand": (
+    <>
+      <path d="M140 92q-16-16 0-32t0-34M200 82q-18-18 0-36t0-38M260 92q-16-16 0-32t0-34" {...line(b, 10)} />
+      {[118, 200, 282].map((x) => (
+        <g key={x}>
+          <path d={`M${x - 46} 172q0-42 46-60 46 18 46 60z`} fill={b} />
+          <path
+            d={`M${x} 114q-22 20-26 46M${x} 114q-6 22-6 46M${x} 114q8 22 10 46M${x} 114q22 18 28 44`}
+            {...line(a, 4)}
+          />
+        </g>
+      ))}
+      <rect x="52" y="160" width="296" height="48" rx="10" fill={a} />
+      <rect x="62" y="216" width="276" height="48" rx="10" fill={a} />
+      <path d="M52 184h296M62 240h276" {...line(c, 5)} />
+      <path d="M98 160v48M302 160v48M108 216v48M292 216v48" {...line(b, 7)} />
+      <path d="M30 274h340" {...line(b, 10)} />
+    </>
+  ),
   vermicompost: (
     <>
       <path d="M200 140V66" {...line(a, 9)} />

@@ -28,6 +28,21 @@ export const ideaSchema = z.object({
   overview: z.array(localized).min(2),
   /** Optional brand plan: the decisions that make this idea different, one short card each. */
   plan: z.array(z.object({ title: localized, body: localized })).default([]),
+  /** Optional brand kit, for ideas sold as a ready brand: menu, counter layout, loyalty card, first month. */
+  kit: z
+    .object({
+      menu: z.array(z.object({ name: localized, note: localized, price: z.number().int().positive() })),
+      menuNote: localized,
+      sides: z.array(localized),
+      /** What each number on the floor plan in brand-kit.tsx stands for. */
+      counter: z.array(localized).length(6),
+      /** Plates to buy before the next one is free. */
+      loyalty: z.number().int().positive(),
+      /** Paid in the first month on top of `costs`. */
+      firstMonth: z.array(z.object({ item: localized, amount: z.number().int().positive() })),
+      firstMonthNote: localized,
+    })
+    .optional(),
   /** One-time cost of starting small. The total is what the home page budget filter uses. */
   costs: z.array(z.object({ item: localized, amount: z.number().int().positive() })).min(3),
   /** Starting values for the earnings calculator. */

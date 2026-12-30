@@ -33,6 +33,7 @@ packages/shared/          Zod schema, money helpers, bento layout (with tests)
 1. Copy a file in `apps/site/content/ideas/`. Every text is `t("English", "मराठी")`; the build fails if one is missing.
 2. List it in `apps/site/content/index.ts`.
 3. Draw it in `apps/site/src/components/art.tsx` under the same slug.
+   A full brand can also carry `plan` cards and a `kit` (menu, counter layout, loyalty card, first month). See `momo-brand.ts`.
 4. Run `pnpm build`, then `pnpm --filter @tarunudyojak/site assets` to make its PDF, cost sheet and share image. Run this again whenever costs or copy change. It needs Playwright with Chromium on your machine.
 
 **Photos:** put files in `apps/site/public/ideas/<slug>/` and list them. The gallery appears by itself.

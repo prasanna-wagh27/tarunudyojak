@@ -14,6 +14,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Fragment, type ReactNode } from "react";
 import { Art } from "@/components/art";
+import { CounterPlan, FirstMonth, LoyaltyCard, MenuBoard } from "@/components/brand-kit";
 import { Calculator } from "@/components/calculator";
 import { EbookOffer } from "@/components/ebook-offer";
 import { IdeaCard, toCard } from "@/components/idea-card";
@@ -95,6 +96,13 @@ export default async function IdeaPage({ params }: Props) {
         ))}
       </ul>,
     ]);
+  const { kit } = idea;
+  if (kit)
+    sections.push(
+      ["menu", d.kit.menu, <MenuBoard key="m" kit={kit} locale={lang} />],
+      ["counter", d.kit.counter, <CounterPlan key="cp" kit={kit} locale={lang} />],
+      ["card", d.kit.card, <LoyaltyCard key="lc" kit={kit} locale={lang} />],
+    );
   if (idea.photos.length)
     sections.push(["photos", d.photos, <Photos key="p" photos={idea.photos} locale={lang} />]);
   sections.push(
@@ -132,6 +140,15 @@ export default async function IdeaPage({ params }: Props) {
         <p className="mt-4 text-base">{d.costsNote}</p>
       </div>,
     ],
+    ...(kit
+      ? [
+          ["firstMonth", d.kit.firstMonth, <FirstMonth key="fm" idea={idea} kit={kit} locale={lang} />] as [
+            string,
+            string,
+            ReactNode,
+          ],
+        ]
+      : []),
     [
       "earnings",
       d.earnings,
