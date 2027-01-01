@@ -1,0 +1,8 @@
+﻿"Item","Estimate","Your quotation","Difference"
+"Open glass counter and name board","90000","","=C2-B2"
+"Gas stove, large vessels and rassa warmer","40000","","=C3-B3"
+"Steel plates, bowls and small glasses","20000","","=C4-B4"
+"Farsan, pav, matki and masala for 10 days","25000","","=C5-B5"
+"Logo, tags and loyalty cards","12000","","=C6-B6"
+"Registration and family pack boxes","8000","","=C7-B7"
+"Total","=SUM(B2:B7)","=SUM(C2:C7)","=C8-B8"

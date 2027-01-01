@@ -144,6 +144,13 @@
   background: var(--color-leaf);
   color: #fff;
 }
+.tone-chilli {
+  --a: var(--color-haldi);
+  --b: #fff;
+  --c: var(--color-chilli);
+  background: var(--color-chilli);
+  color: #fff;
+}
 .tone-sky {
   --a: var(--color-ink);
   --b: #fff;

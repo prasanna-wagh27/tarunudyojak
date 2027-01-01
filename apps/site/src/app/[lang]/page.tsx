@@ -17,8 +17,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
   return (
     <>
       <Landing locale={lang} />
-      <FeaturedIdea locale={lang} />
+      <FeaturedIdea slug="misal-brand" locale={lang} className="pt-14 lg:pt-24" />
       <GoodIdeas locale={lang} />
+      <FeaturedIdea slug="dairy-brand" locale={lang} className="pb-14 lg:pb-24" />
 
       <section className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:pb-24">
         <div className="tone-haldi rounded-tile p-5 sm:p-10 lg:p-12">

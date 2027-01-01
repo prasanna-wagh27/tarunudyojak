@@ -22,15 +22,28 @@ const mr = {
   landingCta: "बजेट निवडा",
   landingSecond: "सगळ्या कल्पना",
   featured: {
-    title: ["दूध विकू नका,", "पुरावा विका."],
-    body: "प्रत्येक बाटलीच्या झाकणावर दूध काढल्याची वेळ आणि गावाचं नाव. सकाळी सातच्या आत दारावर. रोज परत येणारी फक्त १०० कुटुंबं पुरेशी.",
-    sums: [
-      { value: "100", label: "कुटुंबं" },
-      { value: "₹2,500", label: "एका घरचं महिन्याचं बिल" },
-      { value: "₹2.5 लाख", label: "महिन्याची विक्री" },
-    ],
-    cap: ["दूध काढलं पहाटे", "5:40", "गाव: शिरूर"],
-    cta: "'ताजं' ची पूर्ण आयडिया बघा",
+    "misal-brand": {
+      title: ["रविवारची नाही,", "रोजची मिसळ."],
+      body: "ऑफिसजवळ १०० चौ. फुटांचा काचेचा काउंटर. समोरच ओतला जाणारा गरम रस्सा आणि शेवटच्या घासापर्यंत कुरकुरीत फरसाण.",
+      sums: [
+        { value: "65", label: "प्लेट्स रोज" },
+        { value: "₹80", label: "सरासरी प्लेट" },
+        { value: "₹1.56 लाख", label: "महिन्याची विक्री" },
+      ],
+      scene: ["पुणेरी की", "कोल्हापुरी?", "आधी घोट घ्या,", "मग भांडा!"],
+      cta: "'ठसका' ची पूर्ण आयडिया बघा",
+    },
+    "dairy-brand": {
+      title: ["दूध विकू नका,", "पुरावा विका."],
+      body: "प्रत्येक बाटलीच्या झाकणावर दूध काढल्याची वेळ आणि गावाचं नाव. सकाळी सातच्या आत दारावर. रोज परत येणारी फक्त १०० कुटुंबं पुरेशी.",
+      sums: [
+        { value: "100", label: "कुटुंबं" },
+        { value: "₹2,500", label: "एका घरचं महिन्याचं बिल" },
+        { value: "₹2.5 लाख", label: "महिन्याची विक्री" },
+      ],
+      scene: ["दूध काढलं पहाटे", "5:40", "गाव: शिरूर"],
+      cta: "'ताजं' ची पूर्ण आयडिया बघा",
+    },
   },
   plan: "ब्रँड प्लॅन",
   ebooks: {
@@ -182,15 +195,28 @@ const en: Dict = {
   landingCta: "Set my budget",
   landingSecond: "See all ideas",
   featured: {
-    title: ["Don't sell milk.", "Sell proof."],
-    body: "Every bottle cap shows when the milk was drawn and in which village. At the door before 7 am. Just 100 families who come back daily are enough.",
-    sums: [
-      { value: "100", label: "families" },
-      { value: "₹2,500", label: "monthly bill per home" },
-      { value: "₹2.5 lakh", label: "sales a month" },
-    ],
-    cap: ["Milked at", "5:40 am", "Shirur village"],
-    cta: "See the full dairy brand idea",
+    "misal-brand": {
+      title: ["Beyond Sunday.", "Daily misal."],
+      body: "A 100 sq ft glass counter near offices. Hot rassa poured in front of you, and farsan that stays crunchy till the last bite.",
+      sums: [
+        { value: "65", label: "plates a day" },
+        { value: "₹80", label: "average plate" },
+        { value: "₹1.56 lakh", label: "sales a month" },
+      ],
+      scene: ["Puneri or", "Kolhapuri?", "Sip first,", "then argue!"],
+      cta: "See the full misal brand idea",
+    },
+    "dairy-brand": {
+      title: ["Don't sell milk.", "Sell proof."],
+      body: "Every bottle cap shows when the milk was drawn and in which village. At the door before 7 am. Just 100 families who come back daily are enough.",
+      sums: [
+        { value: "100", label: "families" },
+        { value: "₹2,500", label: "monthly bill per home" },
+        { value: "₹2.5 lakh", label: "sales a month" },
+      ],
+      scene: ["Milked at", "5:40 am", "Shirur village"],
+      cta: "See the full dairy brand idea",
+    },
   },
   plan: "The brand plan",
   ebooks: {
